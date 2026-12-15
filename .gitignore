@@ -1,20 +1,12 @@
 Thumbs.db
 .DS_Store
 
-# Raw, full-size source images (189 MB). Web versions live in images/projects.
+# Source files and local working folders
 Projects Images/
-# Old single-file export, kept for reference only.
 _legacy/
-
-# Local only - never public
 _backup/
 docs/
 tools/
 The Favicon.png
 /Union.svg
 /white Union.svg
-# Images that must not go public (client name / copyrighted book cover)
-images/projects/ai-skin-analyser/total-derma-*
-images/projects/catalogue-pipeline/pipeline-and-sync.webp
-images/projects/catalogue-pipeline/pipeline-and-sync2.webp
-images/projects/catalogue-pipeline/results.webp
