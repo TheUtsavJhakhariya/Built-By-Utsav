@@ -35,14 +35,15 @@
   font-size: 13px;
   font-weight: 500;
 }
-.filters { display: flex; gap: 4px; flex-wrap: wrap; }
+.filters { display: flex; gap: 4px; flex-wrap: wrap; min-height: 40px; }
 .filters sup { font-size: 9px; }
 .view-toggle { display: flex; gap: 14px; }
-.view-toggle button { font-size: 13px; font-weight: 500; opacity: .4; transition: opacity .3s; }
-.view-toggle button[aria-pressed='true'] { opacity: 1; }
+.view-toggle button { font-size: 13px; font-weight: 500; color: var(--mute); transition: color .3s; }
+.view-toggle button[aria-pressed='true'] { color: var(--ink); }
 
 /* Index view */
-.project-index { display: flex; flex-direction: column; }
+.project-index { display: flex; flex-direction: column; min-height: min(70vh, 720px); }
+[data-role-line] { min-height: 1.25em; display: inline-block; }
 .project-row {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) minmax(140px, 220px) 70px;

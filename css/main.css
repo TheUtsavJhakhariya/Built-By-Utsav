@@ -1,5 +1,4 @@
-/* Entry stylesheet. Order matters: fonts → tokens → base → components → pages. */
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+/* Entry stylesheet. Order matters: tokens (incl. @font-face) → base → components → pages. */
 @import './tokens.css';
 @import './base.css';
 

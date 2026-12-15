@@ -372,11 +372,19 @@ function renderCase(p) {
   const total = pad2(projects.length);
 
   document.title = `${p.title} - Built by Utsav`;
+  const canonical = `https://builtbyutsav.com/case-study.html?p=${encodeURIComponent(p.slug)}`;
+  const coverAbs = p.cover?.src
+    ? (p.cover.src.startsWith('http') ? p.cover.src : `https://builtbyutsav.com/${p.cover.src.replace(/^\.\//, '')}`)
+    : 'https://builtbyutsav.com/images/brand/og-share.jpg';
   $('meta[name="description"]')?.setAttribute('content', p.line);
+  $('link[rel="canonical"]')?.setAttribute('href', canonical);
   $('meta[property="og:title"]')?.setAttribute('content', `${p.title} - Built by Utsav`);
   $('meta[property="og:description"]')?.setAttribute('content', p.line);
+  $('meta[property="og:url"]')?.setAttribute('content', canonical);
+  $('meta[property="og:image"]')?.setAttribute('content', coverAbs);
   $('meta[name="twitter:title"]')?.setAttribute('content', `${p.title} - Built by Utsav`);
   $('meta[name="twitter:description"]')?.setAttribute('content', p.line);
+  $('meta[name="twitter:image"]')?.setAttribute('content', coverAbs);
 
   const built = Object.entries(sections)
     .map(([id, build]) => ({ id: `s-${id}`, ...(build(p) || {}) }))
