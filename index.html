@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Utsav Jhakhariya">
+<link rel="icon" href="images/brand/favicon.png" type="image/png">
+<script>
+  // Set theme before first paint to avoid a light/dark flash.
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  // Cover the page straight away if we arrived through the curtain transition.
+  try { if (sessionStorage.getItem('curtain')) document.documentElement.classList.add('is-arriving'); } catch (e) {}
+</script>
+
+  <title>Built by Utsav - Selected Work</title>
+  <meta name="description" content="Selected work by Utsav Jhakhariya - AI products, brands and web builds, from the first question to the last release.">
+  <meta name="theme-color" content="#ec5e27">
+  <link rel="canonical" href="https://builtbyutsav.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Built by Utsav">
+  <meta property="og:title" content="Built by Utsav - Selected Work">
+  <meta property="og:description" content="Selected work by Utsav Jhakhariya - AI products, brands and web builds, from the first question to the last release.">
+  <meta property="og:url" content="https://builtbyutsav.com/">
+  <meta property="og:image" content="https://builtbyutsav.com/images/brand/og-share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Built by Utsav - Selected Work">
+  <meta name="twitter:description" content="Selected work by Utsav Jhakhariya - AI products, brands and web builds, from the first question to the last release.">
+  <meta name="twitter:image" content="https://builtbyutsav.com/images/brand/og-share.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Utsav Jhakhariya",
+    "jobTitle": "AI Developer",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "London",
+      "addressRegion": "Ontario",
+      "addressCountry": "Canada"
+    },
+    "email": "builtbyutsav@gmail.com",
+    "sameAs": [
+      "https://www.linkedin.com/in/utsav-jhakhariya-0995a5274",
+      "https://www.instagram.com/built.by.utsav"
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="work" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <a class="site-header__logo" href="index.html" data-cursor="Index" data-transition="Selected work" aria-label="Built by Utsav - home">
+    <img class="logo logo--light" src="images/brand/union.svg" alt="Built by Utsav" width="176" height="44">
+    <img class="logo logo--dark" src="images/brand/union-dark.svg" alt="" width="176" height="44">
+  </a>
+
+  <nav class="site-nav" aria-label="Main">
+    <a class="pill" href="index.html" data-nav="work" data-transition="Selected work">[ Work ]</a>
+    <a class="pill" href="approach.html" data-nav="approach" data-transition="Approach">[ Approach ]</a>
+    <a class="pill" href="contact.html" data-nav="contact" data-transition="Contact">[ Contact ]</a>
+  </nav>
+
+  <div class="site-header__end">
+    <span class="site-header__clock">Ontario, CA - <span data-clock>--:--</span></span>
+    <button class="theme-toggle" type="button" data-theme-toggle data-cursor="Theme" aria-label="Toggle dark mode">
+      <span class="theme-toggle__track"><span class="theme-toggle__knob"></span></span>
+      <span data-theme-label>Light</span>
+    </button>
+    <button class="menu-open" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu">[ Menu ]</button>
+  </div>
+</header>
+
+
+  <main id="main" class="page">
+    <section class="work-hero pad-x">
+      <div class="work-hero__top label-row">
+        <a class="me-chip" href="contact.html" data-cursor="Say hi" data-transition="Contact">
+          <img class="me-chip__photo" src="images/brand/utsav.webp" alt="Utsav Jhakhariya" width="640" height="640">
+          <span class="me-chip__text"><strong>Hi, I'm Utsav Jhakhariya</strong><span>London, Ontario · available Jan 2027</span></span>
+        </a>
+        <span data-role-line></span>
+      </div>
+      <h1 class="display" data-reveal="blur">
+        Products, platforms &amp; brands -
+        built
+        <span class="accent">from the first question to the last release</span><span class="caret"></span>
+      </h1>
+      <div class="work-hero__stats">
+        <div class="stat"><span class="stat__label">Case studies</span><span class="stat__value" data-project-count>00</span></div>
+        <div class="stat"><span class="stat__label">Based in</span><span class="stat__value stat__value--text">London, Ontario</span></div>
+        <p class="work-hero__intro">I design and build AI tools, web apps and brands, mostly for small businesses. Every project here says what the problem was, what I decided, what it cost and what I'd change. Read one and you'll know how I'd handle yours.</p>
+      </div>
+    </section>
+
+    <section class="work-list pad-x" aria-label="Projects">
+      <div class="work-list__bar">
+        <div class="filters" data-filters role="tablist" aria-label="Filter projects"></div>
+        <div class="view-toggle">
+          <button type="button" data-view="index" aria-pressed="true">[ Index ]</button>
+          <button type="button" data-view="gallery" aria-pressed="false">[ Gallery ]</button>
+        </div>
+      </div>
+      <div class="project-index" data-project-index></div>
+      <div class="project-gallery" data-project-gallery hidden></div>
+    </section>
+
+    <section class="method-teaser pad-x">
+      <div class="method-teaser__head">
+        <h2 class="h2-xl" data-reveal="blur">Same method, <em class="accent">every</em> project.</h2>
+        <a class="link-underline" href="approach.html" data-cursor="Read" data-transition="Approach">[ How I work → ]</a>
+      </div>
+      <div class="method-teaser__grid" data-method-teaser></div>
+    </section>
+  </main>
+
+  <!-- Floating preview that follows the cursor over the project index -->
+  <div class="float-preview" data-float aria-hidden="true"></div>
+
+  <footer class="site-footer">
+  <div class="site-footer__top">
+    <a class="site-footer__cta" href="contact.html" data-cursor="Say hello" data-transition="Contact">
+      Let's build something →
+    </a>
+    <div class="site-footer__links">
+      <a href="index.html" data-transition="Selected work">[ Work ]</a>
+      <a href="approach.html" data-transition="Approach">[ Approach ]</a>
+      <a href="contact.html" data-transition="Contact">[ Contact ]</a>
+      <span data-socials></span>
+      <a href="#top" data-to-top>[ Top ↑ ]</a>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <img class="site-footer__logo logo logo--light" src="images/brand/union.svg" alt="Built by Utsav" width="320" height="80" loading="lazy">
+    <img class="site-footer__logo logo logo--dark" src="images/brand/union-dark.svg" alt="" width="320" height="80" loading="lazy">
+    <div class="site-footer__meta">
+      <span>Ontario, CA - <span data-clock>--:--</span></span>
+      <span>© <span data-year></span> Built by Utsav</span>
+    </div>
+  </div>
+</footer>
+
+  <!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu" data-menu hidden>
+  <div class="mobile-menu__top">
+    <span class="mobile-menu__clock">Ontario, CA - <span data-clock>--:--</span></span>
+    <button type="button" data-menu-close>[ Close ]</button>
+  </div>
+  <nav class="mobile-menu__nav" aria-label="Mobile">
+    <a href="index.html" data-transition="Selected work"><span>01</span>Work</a>
+    <a href="approach.html" data-transition="Approach"><span>02</span>Approach</a>
+    <a href="contact.html" data-transition="Contact"><span>03</span>Contact</a>
+  </nav>
+  <div class="mobile-menu__bottom">
+    <span data-socials></span>
+    <button type="button" data-theme-toggle>[ <span data-theme-label>Light</span> ]</button>
+  </div>
+</div>
+
+<!-- Page transition curtain -->
+<div class="curtain" data-curtain aria-hidden="true">
+  <span class="curtain__sub" data-curtain-sub>Built by Utsav</span>
+  <span class="curtain__label"><span data-curtain-label></span><span class="caret"></span></span>
+</div>
+<script>
+try {
+  var raw = sessionStorage.getItem('curtain');
+  if (raw && raw !== '1') {
+    var p = JSON.parse(raw);
+    var l = document.querySelector('[data-curtain-label]');
+    var s = document.querySelector('[data-curtain-sub]');
+    if (l && p.label) l.textContent = p.label;
+    if (s && p.sub) s.textContent = p.sub;
+  }
+} catch (e) {}
+</script>
+
+<!-- Custom cursor (fine pointers only) -->
+<div class="cursor" data-cursor-el aria-hidden="true"><div class="cursor__box" data-cursor-box></div></div>
+
+  <!-- Scripts: plain files, loaded in order. No build step. -->
+  <script defer src="js/core/dom.js"></script>
+  <script defer src="js/core/routes.js"></script>
+  <script defer src="js/data/site.js"></script>
+  <script defer src="js/data/projects.js"></script>
+  <script defer src="js/data/method.js"></script>
+  <script defer src="js/components/site-info.js"></script>
+  <script defer src="js/components/header.js"></script>
+  <script defer src="js/components/menu.js"></script>
+  <script defer src="js/components/theme.js"></script>
+  <script defer src="js/components/clock.js"></script>
+  <script defer src="js/components/cursor.js"></script>
+  <script defer src="js/components/reveal.js"></script>
+  <script defer src="js/components/transitions.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/pages/work.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* Custom cursor with labels. Only shown for mouse/trackpad users (see cursor.js). */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 120;
+  pointer-events: none;
+  display: none;
+  mix-blend-mode: difference;
+}
+.has-fine-pointer .cursor { display: block; }
+.cursor__box {
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width .3s var(--ease-out), height .3s var(--ease-out), padding .3s;
+}
+.cursor__box.has-label { width: auto; height: auto; padding: 10px 14px; }

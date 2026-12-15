@@ -1,0 +1,37 @@
+/* Full-screen curtain between pages. Hidden by default (below the viewport). */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  transform: translateY(100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+.curtain.is-in, .curtain.is-out, .is-arriving .curtain { visibility: visible; }
+.curtain__sub { font-size: 12px; font-weight: 500; opacity: .6; }
+.curtain__label {
+  font-size: clamp(48px, 9vw, 140px);
+  line-height: .9;
+  letter-spacing: -0.065em;
+  font-family: var(--font-display);
+  font-weight: 650;
+  text-align: center;
+  padding: 0 20px;
+}
+.curtain .caret { height: .8em; animation-duration: .5s; }
+
+/* Leaving: slide up to cover */
+.curtain.is-in { animation: curIn .7s var(--ease-inout) forwards; pointer-events: auto; }
+/* Arriving: start covered, slide away */
+.is-arriving .curtain { transform: none; }
+.curtain.is-out { animation: curOut .8s var(--ease-inout) forwards; }
+
+@keyframes curIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes curOut { from { transform: translateY(0); } to { transform: translateY(-100%); } }

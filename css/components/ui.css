@@ -1,0 +1,54 @@
+/* Small reusable pieces: pills, buttons, tags, links, stats. */
+.pill {
+  display: inline-block;
+  padding: 10px 15px;
+  transition: background .35s, color .35s;
+  white-space: nowrap;
+}
+.pill:hover, .pill.is-active { background: var(--ink); color: var(--bg); }
+
+.btn {
+  border: 0;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 16px 28px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform .3s;
+}
+.btn:hover { transform: scale(1.04); }
+
+.tag {
+  padding: 4px 10px;
+  border: var(--hair) solid var(--ink);
+  border-radius: 999px;
+  font-size: 11px;
+}
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.link-underline { font-size: 13px; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+.hover-fade { transition: opacity .3s; }
+.hover-fade:hover { opacity: .5; }
+
+.stat { display: flex; flex-direction: column; gap: 6px; }
+.stat__label { font-size: 12px; color: var(--mute); }
+.stat__value { font-family: var(--font-display); font-size: 32px; font-weight: 700; letter-spacing: -0.05em; }
+.stat__value--text { font-size: 24px; line-height: 1.33; }
+
+.dev-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #E5484D;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+/* Theme: show the right logo */
+.logo--dark { display: none; }
+:root[data-theme='dark'] .logo--light { display: none; }
+:root[data-theme='dark'] .logo--dark { display: block; }

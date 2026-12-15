@@ -1,0 +1,29 @@
+/* Design tokens - colours, type, spacing, motion. Change the look here first. */
+:root {
+  --bg: #ffffff;
+  --ink: #000000;
+  --mute: #8B8B87;
+  --accent: #ec5e27;
+  --line: rgba(12, 12, 12, .16);
+  --soft: #E8E7E2;
+  --on-dark: #F3F2EE;
+
+  --font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+
+  --pad-x: clamp(18px, 3vw, 40px);
+  --header-h: 72px;
+  --hair: 0.5px;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-inout: cubic-bezier(.76, 0, .24, 1);
+}
+
+:root[data-theme='dark'] {
+  --bg: #0C0C0C;
+  --ink: #F3F2EE;
+  --mute: #8B8B87;
+  --accent: #ec5e27;
+  --line: rgba(243, 242, 238, .16);
+  --soft: #191918;
+}
