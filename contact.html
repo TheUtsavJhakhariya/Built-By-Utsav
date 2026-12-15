@@ -58,35 +58,40 @@
 
   <main id="main" class="page">
     <section class="contact pad-x">
-      <div class="contact__intro">
+      <div class="contact__head">
         <span class="label">[ Contact ]</span>
         <h1 class="display display--contact" data-reveal="blur">Have something to build?</h1>
-        <div class="contact__rows">
-          <button type="button" class="contact__email" data-copy-email data-cursor="Copy">
-            <span data-email></span>
-            <span class="contact__copy" data-copy-label>[ Copy email ]</span>
-          </button>
-          <div data-contact-channels></div>
-        </div>
-        <p class="mute small" data-availability></p>
       </div>
 
-      <div class="contact__panel">
-        <form class="contact-form" data-contact-form novalidate>
-          <label class="sr-only" for="cf-name">Your name</label>
-          <input id="cf-name" name="name" placeholder="Your name" autocomplete="name">
-          <label class="sr-only" for="cf-email">Email</label>
-          <input id="cf-email" name="email" type="email" placeholder="Email" autocomplete="email">
-          <label class="sr-only" for="cf-msg">Message</label>
-          <textarea id="cf-msg" name="message" rows="4" placeholder="What are we building?"></textarea>
-          <div class="contact-form__foot">
-            <span class="mute small" data-form-error role="alert"></span>
-            <button type="submit" class="btn">Send →</button>
+      <div class="contact__body">
+        <div class="contact__intro">
+          <div class="contact__rows">
+            <button type="button" class="contact__email" data-copy-email data-cursor="Copy">
+              <span data-email></span>
+              <span class="contact__copy" data-copy-label>[ Copy email ]</span>
+            </button>
+            <div data-contact-channels></div>
           </div>
-        </form>
-        <div class="contact-sent" data-form-sent hidden>
-          <span class="contact-sent__title">Thank you.</span>
-          <span class="mute small">Your email app should pop up with the message ready. Hit send and I'll get back to you soon.</span>
+          <p class="mute small" data-availability></p>
+        </div>
+
+        <div class="contact__panel">
+          <form class="contact-form" data-contact-form novalidate>
+            <label class="sr-only" for="cf-name">Your name</label>
+            <input id="cf-name" name="name" placeholder="Your name" autocomplete="name">
+            <label class="sr-only" for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" placeholder="Email" autocomplete="email">
+            <label class="sr-only" for="cf-msg">Message</label>
+            <textarea id="cf-msg" name="message" rows="4" placeholder="What are we building?"></textarea>
+            <div class="contact-form__foot">
+              <span class="mute small" data-form-error role="alert"></span>
+              <button type="submit" class="btn">Send →</button>
+            </div>
+          </form>
+          <div class="contact-sent" data-form-sent hidden>
+            <span class="contact-sent__title">Thank you.</span>
+            <span class="mute small">Your email app should pop up with the message ready. Hit send and I'll get back to you soon.</span>
+          </div>
         </div>
       </div>
     </section>
