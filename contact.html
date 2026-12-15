@@ -83,6 +83,7 @@
             <input id="cf-email" name="email" type="email" placeholder="Email" autocomplete="email">
             <label class="sr-only" for="cf-msg">Message</label>
             <textarea id="cf-msg" name="message" rows="4" placeholder="What are we building?"></textarea>
+            <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="contact-form__foot">
               <span class="mute small" data-form-error role="alert"></span>
               <button type="submit" class="btn">Send →</button>
@@ -90,7 +91,7 @@
           </form>
           <div class="contact-sent" data-form-sent hidden>
             <span class="contact-sent__title">Thank you.</span>
-            <span class="mute small">Your email app should pop up with the message ready. Hit send and I'll get back to you soon.</span>
+            <span class="mute small">Your message is in my inbox. I'll get back to you soon.</span>
           </div>
         </div>
       </div>
@@ -139,7 +140,10 @@
 
 <!-- Page transition curtain -->
 <div class="curtain" data-curtain aria-hidden="true">
-  <span class="curtain__sub" data-curtain-sub>Built by Utsav</span>
+  <span class="curtain__sub" data-curtain-sub>
+    <img class="curtain__logo curtain__logo--on-ink" src="images/brand/union-dark.svg" alt="Built by Utsav" width="176" height="44">
+    <img class="curtain__logo curtain__logo--on-bg" src="images/brand/union.svg" alt="" width="176" height="44">
+  </span>
   <span class="curtain__label"><span data-curtain-label></span><span class="caret"></span></span>
 </div>
 <script>
@@ -148,9 +152,7 @@ try {
   if (raw && raw !== '1') {
     var p = JSON.parse(raw);
     var l = document.querySelector('[data-curtain-label]');
-    var s = document.querySelector('[data-curtain-sub]');
     if (l && p.label) l.textContent = p.label;
-    if (s && p.sub) s.textContent = p.sub;
   }
 } catch (e) {}
 </script>

@@ -10,10 +10,9 @@
  *         'draft' - first pass from project notes; check every line.
  *         (Drafts show a small "Draft copy" tag when opened locally only.)
  *
- * Image object: { src, w, h, alt, caption?, label?, mobile?: {src, w, h}, layout?, ai? }
+ * Image object: { src, w, h, alt, caption?, label?, mobile?: {src, w, h}, layout? }
  *   layout: 'full' | 'half' | 'side' | 'scroll' | 'carousel' | 'center' | 'icon'  (default 'half'; legacy span:'full' → 'full')
  *   label → slide name under a carousel screen (e.g. "Live scan")
- *   ai: true → caption gets " (AI-generated scene)"
  *   mobile → <picture> art direction under 760px
  *   layout:'icon' → gallery only: light tile, max 50% column width, centred
  * cover / thumb / thumbHover use the same shape (thumb may still be a string path).
@@ -90,7 +89,6 @@ const projects = [
           alt: 'Trade-show booth with an iPad on a stand and a ring light',
           caption: 'The booth setup: one iPad on a stand with a ring light.',
           layout: 'side',
-          ai: true,
         },
       ],
     },
@@ -183,14 +181,12 @@ const projects = [
         w: 1344,
         h: 756,
         alt: 'Trade-show booth scene with the skin analyser',
-        ai: true,
       },
       {
         src: img('ai-skin-analyser', 'ai-scene-02.webp'),
         w: 1344,
         h: 756,
         alt: 'Visitor at the skin analyser booth',
-        ai: true,
       },
       {
         src: img('ai-skin-analyser', 'skin-audit-details-a.webp'),
@@ -223,7 +219,6 @@ const projects = [
         alt: 'Seven-step diagram of how the skin analyser works',
       },
     ],
-    aiNote: 'Booth scenes are AI-generated. App screens and diagrams are my own design work.',
   },
 
   // ─────────────────────────────────────────────────────────────── 02
@@ -242,7 +237,6 @@ const projects = [
       w: 1888,
       h: 1061,
       alt: 'Mechanic scanning a brake part with the app in a truck workshop',
-      ai: true,
       mobile: {
         src: img('ai-camera', 'hero-fan.webp'),
         w: 1695,
@@ -391,7 +385,6 @@ const projects = [
         w: 1888,
         h: 1061,
         alt: 'Mechanic scanning a brake part with the app in a truck workshop',
-        ai: true,
       },
       {
         src: img('ai-camera', 'hero-fan.webp'),
@@ -419,7 +412,7 @@ const projects = [
       },
     ],
     aiNote:
-      'Names and visuals are changed to protect the client. "TorqueLens" is a made-up name. Workshop scenes were made later with AI for this case study. The product, model and code are from 2024–25 and are my work.',
+      'Names and visuals are changed to protect the client. "TorqueLens" is a made-up name. The product, model and code are from 2024–25 and are my work.',
   },
 
   // ─────────────────────────────────────────────────────────────── 03
@@ -481,7 +474,6 @@ const projects = [
           alt: 'Phone showing the chatbot on a couch',
           caption: 'Built for a phone first.',
           layout: 'side',
-          ai: true,
         },
       ],
     },
@@ -739,7 +731,6 @@ const projects = [
         h: 756,
         alt: 'Chatting from a phone at a desk',
         caption: 'Chatting from a phone at a desk',
-        ai: true,
       },
       {
         src: img('ai-chatbot', 'mockup-kitchen.webp'),
@@ -747,7 +738,6 @@ const projects = [
         h: 1120,
         alt: 'Getting help from the kitchen',
         caption: 'Getting help from the kitchen',
-        ai: true,
       },
       {
         src: img('ai-chatbot', 'tile-voice.webp'),
@@ -780,7 +770,7 @@ const projects = [
       },
     ],
     aiNote:
-      'Names and visuals are changed to protect the client and the product. "Selina" is a made-up name, like TorqueLens. Product images are left blank on purpose. Lifestyle photos are AI-generated. The design and code are my work.',
+      'Names and visuals are changed to protect the client and the product. "Selina" is a made-up name, like TorqueLens. Product images are left blank on purpose. The design and code are my work.',
   },
 
   // ─────────────────────────────────────────────────────────────── 04
@@ -816,7 +806,6 @@ const projects = [
       w: 1344,
       h: 756,
       alt: 'KRONCH bars with ingredients flying on orange',
-      ai: true,
     },
     line: 'Protein that bites back.',
     meta: [
@@ -824,7 +813,7 @@ const projects = [
       { label: 'Type', value: 'Freelance project' },
       { label: 'Role', value: 'Product & brand designer, solo' },
       { label: 'When', value: 'Nov – Dec 2025' },
-      { label: 'Tools', value: 'Adobe Creative Suite · Figma · AI tools for product scenes' },
+      { label: 'Tools', value: 'Adobe Creative Suite · Figma' },
     ],
     overview:
       'A Mumbai protein bar startup came to me before they even had a brand. They had the product, a long list of flavours and a clear idea of who they wanted to sell to. What they needed was an [[identity]], a [[brand voice]], and [[packaging]] that could fit a lot of flavours without looking like a mess. I sat down with the founders to understand the business, then built [[all three]].',
@@ -844,7 +833,6 @@ const projects = [
           alt: 'KRONCH retail boxes stacked on a shelf',
           caption: 'One rule, holding up on a crowded shelf.',
           layout: 'side',
-          ai: true,
         },
       ],
     },
@@ -935,7 +923,6 @@ const projects = [
           alt: 'KRONCH display box full of bars',
           caption: 'Retail display box.',
           layout: 'half',
-          ai: true,
         },
         {
           src: img('kronch', 'mockup-gym-bag.webp'),
@@ -944,23 +931,22 @@ const projects = [
           alt: 'KRONCH bar on a gym bag',
           caption: 'Where it actually gets eaten.',
           layout: 'half',
-          ai: true,
         },
       ],
     },
     gallery: [
-      { src: img('kronch', 'scene-04.webp'), w: 617, h: 1152, alt: 'A bite on the go, in a mall', caption: 'A bite on the go, in a mall', ai: true },
-      { src: img('kronch', 'mockup-eating.webp'), w: 710, h: 947, alt: 'A bite on the go, on the street', caption: 'A bite on the go, on the street', ai: true },
-      { src: img('kronch', 'product-lineup.webp'), w: 1344, h: 756, alt: 'The range, side by side', caption: 'The range, side by side', ai: true },
-      { src: img('kronch', 'hero-3.webp'), w: 1344, h: 756, alt: 'Four flavours on colour blocks', caption: 'Four flavours on colour blocks', ai: true },
-      { src: img('kronch', 'hero-2.webp'), w: 1344, h: 756, alt: 'Bars with their ingredients', caption: 'Bars with their ingredients', ai: true },
-      { src: img('kronch', 'scene-12.webp'), w: 1344, h: 756, alt: 'Three flavours on colour blocks', caption: 'Three flavours on colour blocks', ai: true },
-      { src: img('kronch', 'scene-17.webp'), w: 1344, h: 756, alt: 'Flavour tiles', caption: 'Flavour tiles', ai: true },
-      { src: img('kronch', 'scene-19.webp'), w: 1344, h: 756, alt: 'Flavour tiles', caption: 'Flavour tiles', ai: true },
+      { src: img('kronch', 'scene-04.webp'), w: 617, h: 1152, alt: 'A bite on the go, in a mall', caption: 'A bite on the go, in a mall' },
+      { src: img('kronch', 'mockup-eating.webp'), w: 710, h: 947, alt: 'A bite on the go, on the street', caption: 'A bite on the go, on the street' },
+      { src: img('kronch', 'product-lineup.webp'), w: 1344, h: 756, alt: 'The range, side by side', caption: 'The range, side by side' },
+      { src: img('kronch', 'hero-3.webp'), w: 1344, h: 756, alt: 'Four flavours on colour blocks', caption: 'Four flavours on colour blocks' },
+      { src: img('kronch', 'hero-2.webp'), w: 1344, h: 756, alt: 'Bars with their ingredients', caption: 'Bars with their ingredients' },
+      { src: img('kronch', 'scene-12.webp'), w: 1344, h: 756, alt: 'Three flavours on colour blocks', caption: 'Three flavours on colour blocks' },
+      { src: img('kronch', 'scene-17.webp'), w: 1344, h: 756, alt: 'Flavour tiles', caption: 'Flavour tiles' },
+      { src: img('kronch', 'scene-19.webp'), w: 1344, h: 756, alt: 'Flavour tiles', caption: 'Flavour tiles' },
       { src: img('kronch', 'scene-09.webp'), w: 1344, h: 466, alt: 'The wordmark on black', caption: 'The wordmark on black' },
     ],
     aiNote:
-      'Name and visuals are changed to protect the client, with their permission. Product scenes are AI-generated mockups. The identity, voice and packaging design are my work.',
+      'Name and visuals are changed to protect the client, with their permission. The identity, voice and packaging design are my work.',
   },
 
   // ─────────────────────────────────────────────────────────────── 05
@@ -1210,7 +1196,7 @@ const projects = [
       { src: img('nova-max', 'mockup-b.webp'), w: 1344, h: 756, alt: 'Catalogue page on a laptop, flat lay on red with colour swatches' },
       { src: img('nova-max', 'nova-max-tiles4.webp'), w: 2160, h: 2160, alt: 'Nova Max home page on a phone' },
     ],
-    aiNote: 'Shown with the client\'s permission. Device mockup scenes are AI-generated. The page designs on the screens are from the project.',
+    aiNote: 'Shown with the client\'s permission. The page designs on the screens are from the project.',
   },
 
   // ─────────────────────────────────────────────────────────────── 08
@@ -1229,7 +1215,6 @@ const projects = [
       w: 1344,
       h: 756,
       alt: 'aeroPUFF wordmark next to orange, blue and pink boxes floating among coloured spheres on dark navy',
-      ai: true,
       mobile: { src: img('aeropuff', 'ai-scene-09.webp'), w: 864, h: 1152 },
     },
     thumb: { src: img('aeropuff', 'hero-square.webp'), w: 1024, h: 1024, alt: 'A pink aeroPUFF box next to its flat, unfolded dieline' },
@@ -1240,10 +1225,10 @@ const projects = [
       { label: 'Role', value: 'Product & brand designer, solo' },
       { label: 'When', value: 'Jun – Aug 2026' },
       { label: 'Scope', value: 'Logo · box system · spec and warning panels · print dielines' },
-      { label: 'Tools', value: 'Figma · AI tools for product and lifestyle scenes' },
+      { label: 'Tools', value: 'Figma' },
     ],
     overview:
-      "While designing a website for a US vape brand, I spent a lot of time looking at disposable vape packaging. Most of it is loud, cluttered and hard to read. aeroPUFF is my answer to that: a [[made-up brand]] I designed [[end to end]]. A logo, [[one box system]] that works for every flavour, the [[spec and warning panels]] a real nicotine product needs, and [[flat dielines]] ready for print. Then I put it on shelves and in people's hands, with AI scenes, to see if it holds up.",
+      "While designing a website for a US vape brand, I spent a lot of time looking at disposable vape packaging. Most of it is loud, cluttered and hard to read. aeroPUFF is my answer to that: a [[made-up brand]] I designed [[end to end]]. A logo, [[one box system]] that works for every flavour, the [[spec and warning panels]] a real nicotine product needs, and [[flat dielines]] ready for print. Then I put it on shelves and in people's hands to see if it holds up.",
     glance: [
       { label: 'Brief (my own)', value: 'A disposable vape brand that stands out on a crowded counter and still reads clearly.' },
       { label: 'What I did', value: 'Everything: logo, box system, panels, dielines and the scenes.' },
@@ -1260,7 +1245,6 @@ const projects = [
           alt: 'Rows of lime and orange aeroPUFF boxes on a store shelf',
           caption: 'The real test: a full shelf, read from a few steps away.',
           layout: 'side',
-          ai: true,
         },
       ],
     },
@@ -1272,7 +1256,7 @@ const projects = [
         { name: 'Box system', did: 'One layout for every flavour: big logo, flavour name up the side, warning box at the bottom. Only the colour changes.' },
         { name: 'Panels', did: 'Spec panel with nicotine, puffs, e-liquid and battery, power modes, a flavour profile in dots, and the warnings.' },
         { name: 'Dielines', did: 'Flat, measured dielines for each box, ready to send to print.' },
-        { name: 'Scenes', did: "Product and lifestyle scenes made with AI tools, to see how the boxes read on a shelf and in someone's hand." },
+        { name: 'Scenes', did: "Product and lifestyle scenes to see how the boxes read on a shelf and in someone's hand." },
       ],
       figures: [
         { src: img('aeropuff', 'logo.webp'), w: 1840, h: 480, alt: 'aeroPUFF wordmark on off-white, black and lime', caption: 'The wordmark, three ways.', layout: 'full' },
@@ -1283,13 +1267,13 @@ const projects = [
     processLabel: 'The range',
     processSlideHeight: { desktop: 560, mobile: '90vw' },
     process: [
-      { src: img('aeropuff', 'ai-scene-04.webp'), w: 864, h: 1152, alt: 'Blue Razz Ice aeroPUFF box', label: 'Blue Razz Ice', layout: 'carousel', ai: true },
-      { src: img('aeropuff', 'ai-scene-06.webp'), w: 864, h: 1152, alt: 'Peach Melon Rush aeroPUFF box', label: 'Peach Melon Rush', layout: 'carousel', ai: true },
-      { src: img('aeropuff', 'ai-scene-08.webp'), w: 864, h: 1152, alt: 'Banana Taffy Freeze aeroPUFF box', label: 'Banana Taffy Freeze', layout: 'carousel', ai: true },
-      { src: img('aeropuff', 'ai-scene-07.webp'), w: 864, h: 1152, alt: 'Back of a pink aeroPUFF box with the spec panel', label: 'Pink Kiwi, back', layout: 'carousel', ai: true },
-      { src: img('aeropuff', 'ai-scene-03.webp'), w: 864, h: 1152, alt: 'A person holding a Watermelon Chill aeroPUFF box on a city street', label: 'Watermelon Chill, in hand', layout: 'carousel', ai: true },
-      { src: img('aeropuff', 'ai-scene-05.webp'), w: 864, h: 1152, alt: 'Two people holding Peach Melon Rush and Banana Taffy Freeze boxes', label: 'Two flavours, one brand', layout: 'carousel', ai: true },
-      { src: img('aeropuff', 'ai-scene-10.webp'), w: 864, h: 1152, alt: 'A person at a cafe table looking at a Blue Razz Ice box', label: 'Blue Razz Ice, out and about', layout: 'carousel', ai: true },
+      { src: img('aeropuff', 'ai-scene-04.webp'), w: 864, h: 1152, alt: 'Blue Razz Ice aeroPUFF box', label: 'Blue Razz Ice', layout: 'carousel' },
+      { src: img('aeropuff', 'ai-scene-06.webp'), w: 864, h: 1152, alt: 'Peach Melon Rush aeroPUFF box', label: 'Peach Melon Rush', layout: 'carousel' },
+      { src: img('aeropuff', 'ai-scene-08.webp'), w: 864, h: 1152, alt: 'Banana Taffy Freeze aeroPUFF box', label: 'Banana Taffy Freeze', layout: 'carousel' },
+      { src: img('aeropuff', 'ai-scene-07.webp'), w: 864, h: 1152, alt: 'Back of a pink aeroPUFF box with the spec panel', label: 'Pink Kiwi, back', layout: 'carousel' },
+      { src: img('aeropuff', 'ai-scene-03.webp'), w: 864, h: 1152, alt: 'A person holding a Watermelon Chill aeroPUFF box on a city street', label: 'Watermelon Chill, in hand', layout: 'carousel' },
+      { src: img('aeropuff', 'ai-scene-05.webp'), w: 864, h: 1152, alt: 'Two people holding Peach Melon Rush and Banana Taffy Freeze boxes', label: 'Two flavours, one brand', layout: 'carousel' },
+      { src: img('aeropuff', 'ai-scene-10.webp'), w: 864, h: 1152, alt: 'A person at a cafe table looking at a Blue Razz Ice box', label: 'Blue Razz Ice, out and about', layout: 'carousel' },
     ],
     decisions: {
       items: [
@@ -1298,7 +1282,7 @@ const projects = [
         { title: 'Flavour in dots, not words.', why: 'Ice, sweetness and throat hit shown as simple dot ratings, so you can compare two flavours at a glance without reading a description.' },
       ],
       figures: [
-        { src: img('aeropuff', 'ai-scene-02.webp'), w: 1344, h: 756, alt: 'Blue, lime and pink aeroPUFF boxes standing on a dark reflective surface', caption: 'Three flavours, one layout.', layout: 'full', ai: true },
+        { src: img('aeropuff', 'ai-scene-02.webp'), w: 1344, h: 756, alt: 'Blue, lime and pink aeroPUFF boxes standing on a dark reflective surface', caption: 'Three flavours, one layout.', layout: 'full' },
         { src: img('aeropuff', 'flavor-1-f.webp'), w: 776, h: 1354, alt: 'Front Package Design - Blue Razz Ice box front panel', caption: 'Front Package Design', layout: 'half' },
         { src: img('aeropuff', 'flavor-1-b.webp'), w: 776, h: 1354, alt: 'Back Package Design - Blue Razz Ice box back panel with specs and warnings', caption: 'Back Package Design', layout: 'half' },
       ],
@@ -1306,13 +1290,13 @@ const projects = [
     outcome: null,
     reflection: null,
     gallery: [
-      { src: img('aeropuff', 'hero-square.webp'), w: 1024, h: 1024, alt: 'A pink aeroPUFF box next to its flat, unfolded dieline', ai: true },
-      { src: img('aeropuff', 'ai-scene-09.webp'), w: 864, h: 1152, alt: 'A person holding a Watermelon Chill aeroPUFF box', ai: true },
+      { src: img('aeropuff', 'hero-square.webp'), w: 1024, h: 1024, alt: 'A pink aeroPUFF box next to its flat, unfolded dieline' },
+      { src: img('aeropuff', 'ai-scene-09.webp'), w: 864, h: 1152, alt: 'A person holding a Watermelon Chill aeroPUFF box' },
       { src: img('aeropuff', 'logo2.webp'), w: 600, h: 480, alt: 'aeroPUFF logo on black', layout: 'icon' },
       { src: img('aeropuff', 'logo3.webp'), w: 600, h: 480, alt: 'aeroPUFF logo on lime', layout: 'icon' },
     ],
     aiNote:
-      "A personal project. aeroPUFF is a made-up brand. All product and lifestyle scenes are AI-generated, including the people, who aren't real. The logo, packaging system, panels and dielines are my work.",
+      'A personal project. aeroPUFF is a made-up brand. The logo, packaging system, panels and dielines are my work.',
   },
 ];
 

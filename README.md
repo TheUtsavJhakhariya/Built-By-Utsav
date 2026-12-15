@@ -67,7 +67,6 @@ image still sizes with `height: auto`.
   label?,        // carousel slide name (e.g. "Live scan")
   mobile?: { src, w, h },  // optional art direction under 760px via <picture>
   layout?: 'full' | 'half' | 'side' | 'scroll' | 'carousel' | 'center' | 'icon',  // default 'half'
-  ai?: true,     // appends " (AI-generated scene)" to the caption
 }
 ```
 
@@ -131,5 +130,3 @@ It never shows on a live domain. Search for `TODO(utsav)` to find open questions
 
 - No invented numbers. Every metric has a `source`.
 - No client names without permission. Personal work is labelled personal.
-- No stock or AI faces implying real people.
-- AI-imagery studies set `aiNote: true` (or a custom string).

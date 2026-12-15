@@ -12,12 +12,7 @@ const project = getProject(slug);
 
 const dimAttrs = (img) => (img?.w && img?.h ? ` width="${img.w}" height="${img.h}"` : '');
 
-const captionOf = (f) => {
-  if (!f) return '';
-  let text = f.caption || '';
-  if (f.ai) text = text ? `${text} (AI-generated scene)` : '(AI-generated scene)';
-  return text;
-};
+const captionOf = (f) => (f?.caption ? f.caption : '');
 
 const layoutOf = (f) => f.layout || (f.span === 'full' ? 'full' : 'half');
 
@@ -391,13 +386,8 @@ function renderCase(p) {
     .filter((s) => s.html);
 
   const draft = isLocalPreview() && p.status === 'draft' ? ' <span class="dev-badge">Draft copy</span>' : '';
-  const aiNoteText =
-    typeof p.aiNote === 'string'
-      ? p.aiNote
-      : p.aiNote
-        ? 'Product and scene imagery generated with AI for this concept.'
-        : '';
-  const aiNote = aiNoteText ? `<p class="case-note">${esc(aiNoteText)}</p>` : '';
+  const noteText = typeof p.aiNote === 'string' ? p.aiNote : '';
+  const note = noteText ? `<p class="case-note">${esc(noteText)}</p>` : '';
 
   root.innerHTML = `
     <section class="case-hero pad-x">
@@ -427,7 +417,7 @@ function renderCase(p) {
             <span class="eyebrow">${pad2(i + 1)} - ${esc(s.eyebrow || s.label)}</span>
             ${s.html}
           </section>`)}
-        ${aiNote}
+        ${note}
       </article>
     </div>
 

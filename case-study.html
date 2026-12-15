@@ -105,7 +105,10 @@
 
 <!-- Page transition curtain -->
 <div class="curtain" data-curtain aria-hidden="true">
-  <span class="curtain__sub" data-curtain-sub>Built by Utsav</span>
+  <span class="curtain__sub" data-curtain-sub>
+    <img class="curtain__logo curtain__logo--on-ink" src="images/brand/union-dark.svg" alt="Built by Utsav" width="176" height="44">
+    <img class="curtain__logo curtain__logo--on-bg" src="images/brand/union.svg" alt="" width="176" height="44">
+  </span>
   <span class="curtain__label"><span data-curtain-label></span><span class="caret"></span></span>
 </div>
 <script>
@@ -114,9 +117,7 @@ try {
   if (raw && raw !== '1') {
     var p = JSON.parse(raw);
     var l = document.querySelector('[data-curtain-label]');
-    var s = document.querySelector('[data-curtain-sub]');
     if (l && p.label) l.textContent = p.label;
-    if (s && p.sub) s.textContent = p.sub;
   }
 } catch (e) {}
 </script>

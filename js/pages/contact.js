@@ -1,4 +1,7 @@
-// Contact page: copy email, check the form, then open the visitor's email app.
+// Contact page: copy email, check the form, then send it through Web3Forms.
+// Web3Forms form "Built by Utsav - Contact" (account utsavj277@gmail.com) - messages land in that inbox.
+// The key is safe to keep in front-end code - it only lets people send to your inbox.
+const WEB3FORMS_KEY = '5e7c1bce-89f9-4a38-8c7c-c92bff35448b';
 
 initApp();
 
@@ -37,18 +40,42 @@ const error = $('[data-form-error]');
 const sent = $('[data-form-sent]');
 
 form.addEventListener('input', () => (error.textContent = ''));
-form.addEventListener('submit', (e) => {
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form));
+  if (data.botcheck) return; // honeypot: bots fill hidden fields, people don't
   if (!data.name.trim()) return (error.textContent = 'Add your name.');
   if (!/^\S+@\S+\.\S+$/.test(data.email)) return (error.textContent = 'That email looks off.');
+  if (!data.message.trim()) return (error.textContent = 'Add a short message.');
 
-  const subject = encodeURIComponent(`New project - ${data.name}`);
-  const body = encodeURIComponent(`${data.message}\n\n- ${data.name} (${data.email})`);
-  window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+  const btn = form.querySelector('button[type="submit"]');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
 
-  form.hidden = true;
-  sent.hidden = false;
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: `New message from builtbyutsav.com - ${data.name}`,
+        from_name: 'Built by Utsav site',
+        name: data.name,
+        email: data.email, // lets you hit Reply in Gmail and answer them directly
+        message: data.message,
+        page: location.href,
+      }),
+    });
+    const json = await res.json();
+    if (!res.ok || !json.success) throw new Error(json.message || 'Send failed');
+    form.hidden = true;
+    sent.hidden = false;
+  } catch (err) {
+    error.textContent = `Couldn't send. Email me at ${site.email} instead.`;
+    btn.disabled = false;
+    btn.textContent = label;
+  }
 });
 
 scanReveal();

@@ -8,16 +8,16 @@ function readCurtainPayload() {
   try {
     const raw = sessionStorage.getItem(KEY);
     if (!raw) return null;
-    if (raw === '1') return { label: '', sub: 'Built by Utsav' };
+    if (raw === '1') return { label: '' };
     return JSON.parse(raw);
   } catch (e) {
     return null;
   }
 }
 
-function writeCurtainPayload(label, sub) {
+function writeCurtainPayload(label) {
   try {
-    sessionStorage.setItem(KEY, JSON.stringify({ label, sub }));
+    sessionStorage.setItem(KEY, JSON.stringify({ label }));
   } catch (err) {}
 }
 
@@ -25,15 +25,11 @@ function initTransitions() {
   const curtain = $('[data-curtain]');
   if (!curtain) return;
   const label = $('[data-curtain-label]');
-  const sub = $('[data-curtain-sub]');
 
   // Arriving: page loaded under the curtain → restore the title, then slide it away.
   if (document.documentElement.classList.contains('is-arriving')) {
     const payload = readCurtainPayload();
-    if (payload) {
-      if (label) label.textContent = payload.label || '';
-      if (sub) sub.textContent = payload.sub || 'Built by Utsav';
-    }
+    if (payload && label) label.textContent = payload.label || '';
     try { sessionStorage.removeItem(KEY); } catch (e) {}
     requestAnimationFrame(() => {
       curtain.classList.add('is-out');
@@ -65,12 +61,10 @@ function initTransitions() {
 
     e.preventDefault();
     const nextLabel = a.dataset.transition;
-    const nextSub = a.dataset.transitionSub || 'Built by Utsav';
     label.textContent = nextLabel;
-    sub.textContent = nextSub;
     curtain.classList.remove('is-out');
     curtain.classList.add('is-in');
-    writeCurtainPayload(nextLabel, nextSub);
+    writeCurtainPayload(nextLabel);
     setTimeout(() => (location.href = url.href), COVER_MS);
   });
 }

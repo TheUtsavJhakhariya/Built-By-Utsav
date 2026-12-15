@@ -15,11 +15,15 @@
   pointer-events: none;
 }
 .curtain.is-in, .curtain.is-out, .is-arriving .curtain { visibility: visible; }
-.curtain__sub { font-size: 12px; font-weight: 500; opacity: .6; }
+.curtain__sub { line-height: 0; }
+.curtain__logo { height: 28px; width: auto; display: block; }
+.curtain__logo--on-bg { display: none; }
+:root[data-theme='dark'] .curtain__logo--on-ink { display: none; }
+:root[data-theme='dark'] .curtain__logo--on-bg { display: block; }
 .curtain__label {
   font-size: clamp(48px, 9vw, 140px);
   line-height: .9;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.02em;
   font-family: var(--font-display);
   font-weight: 650;
   text-align: center;
