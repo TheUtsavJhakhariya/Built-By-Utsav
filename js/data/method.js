@@ -33,9 +33,9 @@ const method = [
     ],
   },
   {
-    name: 'Ship it, then fix what breaks',
-    short: 'Something always breaks. I stay and fix it.',
-    long: "Real users break things testing never did. Gemini got overloaded on the Saturday of the show. Reports bounced to Hotmail addresses. Switching databases cost Bazariya its Diwali launch. I fix it, then write down what I'd do differently.",
+    name: 'Ship it, then keep improving it',
+    short: 'Launch is when real users show up. I stay close and tune it.',
+    long: "Real users find things testing never does. Gemini got overloaded on the Saturday of the show, so I switched to a backup model mid-show. Reports bounced to Hotmail addresses. Switching databases cost Bazariya its Diwali launch. I sort it out, then note what I'd do differently next time.",
     outputs: [
       'Switched to the backup AI model mid-show',
       'Resent every failed report afterwards',

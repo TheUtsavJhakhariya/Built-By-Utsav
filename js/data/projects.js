@@ -824,7 +824,7 @@ const projects = [
     ],
     challenge: {
       title: 'Fourteen flavours, one brand.',
-      body: 'They had a lot of flavours, from Alphonso Mango to Paan Mint. Put fourteen wrappers on a crowded shelf and they can easily look like fourteen different brands. I needed one rule that works for every flavour and still reads as KRONCH from across the aisle, right next to the big protein brands they were up against.',
+      body: 'They had fourteen flavours, from Gulkand Rose and Kesar Badam to Blueberry Cheesecake and Dark Chocolate. Put them all on a crowded shelf and they can easily look like fourteen different brands. I needed one rule that works for every flavour and still reads as KRONCH from across the aisle, right next to the big protein brands they were up against.',
       figures: [
         {
           src: img('kronch', 'mockup-shelf-boxes.webp'),

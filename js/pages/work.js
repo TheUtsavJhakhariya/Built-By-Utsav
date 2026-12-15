@@ -30,7 +30,7 @@ const imgTag = (img, className = '') => {
   return `<img${cls} src="${img.src}" alt="${esc(img.alt || '')}"${dims} loading="lazy" decoding="async" draggable="false">`;
 };
 
-$('[data-project-count]').textContent = pad2(projects.length);
+$('[data-project-count]').textContent = `${pad2(projects.length)}+`; // more shipped than shown here
 
 function renderFilters() {
   const counts = (c) => (c === 'All' ? projects.length : projects.filter((p) => p.category === c).length);
