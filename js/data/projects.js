@@ -73,7 +73,7 @@ const projects = [
       { label: 'Stack', value: 'HTML/CSS/JS, Cloudflare Workers, MediaPipe, Gemini, Google Sheets, Apps Script' },
     ],
     overview:
-      'A skincare distributor wanted something at their trade-show booth that would stop people walking past, recommend their products and [[collect leads]]. Running costs had to stay [[close to zero]]. I designed and built a web app for it: take a [[selfie]], get an [[AI skin report]] and a [[4-step routine]] from their range, and have it all emailed to you.',
+      'A skincare distributor asked me for something simple: get people to stop at their trade-show booth, show them the right products, and [[collect their emails]]. Oh, and keep running costs [[close to zero]]. So I built a web app. You take a [[selfie]], get an [[AI skin report]] and a [[4-step routine]] from their range, and it all lands in your inbox.',
     glance: [
       { label: 'Brief', value: 'Pull people in, recommend products, capture leads. Near-zero running cost.' },
       { label: 'What I did', value: 'Everything except staff the booth. Design, build, AI logic, live fixes.' },
@@ -81,7 +81,7 @@ const projects = [
     ],
     challenge: {
       title: 'Five days, almost no budget.',
-      body: 'I had about five days before the show. The app had to run all day on one iPad, and the people using it would be walking past and seeing it for the first time. It also had to be cheap to run, which ruled out paid skin-analysis tools.',
+      body: 'I had about five days. It had to run all day on one iPad, used by people walking past who\'d never seen it before. And it had to be cheap to run, so paid skin-analysis tools were out.',
       figures: [
         {
           src: img('ai-skin-analyser', 'ai-scene-03.webp'),
@@ -170,11 +170,11 @@ const projects = [
         { value: '~47%', label: 'of scans became leads' },
       ],
       source: "Client's lead sheet.",
-      body: 'It ran all 3 days. Almost half the people who scanned gave their email to get the report. The client later added it to their own website.',
+      body: 'It ran all 3 days. Almost half the people who scanned gave us their email to get the report. The client liked it enough to add it to their own website afterwards.',
       note: 'A cosmetic skin snapshot, not medical advice. Photos are analysed, never saved.',
     },
     reflection: {
-      line: 'Free tools got it built in five days. The cost showed up on show day, as live fixes.',
+      line: 'Free tools got it built in five days. I paid for that on show day, fixing things live.',
       better: 'Set up email sending properly and test it with more than Gmail. And make the backup AI model switch on by itself.',
     },
     gallery: [
@@ -264,7 +264,7 @@ const projects = [
       { label: 'Stack', value: "Python · Hugging Face model, custom-trained · OpenAI API (client's chatbot)" },
     ],
     overview:
-      "Think [[Amazon Lens]], but for truck parts. The client wanted [[visual search]] that plugs into their existing website as an add-on. Point your phone at a part and it searches their product database [[live]], before you even take a photo. When it finds a match, it [[sparkles]]. You can [[scan several parts at once]] and get the results in a grid. I built all of it: requirements, UX flow, the recognition model, front-end and back-end.",
+      "Think [[Amazon Lens]], but for truck parts. The client wanted [[visual search]] that plugs into their existing website as an add-on. Point your phone at a part and it searches their product database [[live]], before you even take a photo. When it finds a match, it [[sparkles]]. You can [[scan several parts at once]] and get the results in a grid. I built the whole thing: requirements, UX flow, the recognition model, front-end and back-end.",
     glance: [
       { label: 'Brief', value: 'Visual product search for their catalogue, added onto their existing site.' },
       { label: 'What I did', value: "Requirements, UX, model research and training, front-end, back-end. I wasn't involved in client communication." },
@@ -464,7 +464,7 @@ const projects = [
       { label: 'Stack', value: 'OpenAI API · Python · JavaScript · AJAX · Redis · localStorage / sessionStorage' },
     ],
     overview:
-      'A chatbot for websites, built from scratch on the [[OpenAI API]]. It talks to visitors like a person, answers their questions, helps them find their way around the platform, and turns conversations into [[leads and sales]]. Most of what makes it work is [[prompt engineering]] and the Python behind it. We built it for one client. The agency liked it enough to turn it into a universal, standalone tool. It went on to run on [[3 more client sites]] before becoming a [[SaaS product]] of its own.',
+      'It started with one client who wanted a friendly chatbot on their website. We built it from scratch on the [[OpenAI API]]. It talks to visitors like a person, answers their questions, helps them find their way around, and turns chats into [[leads and sales]]. Most of what makes it work is [[prompt engineering]] and the Python behind it. The agency liked it so much they turned it into a tool for any client. It went on to run on [[3 more client sites]], then became a [[SaaS product]] of its own.',
     glance: [
       { label: 'Brief', value: "A friendly helper for one client's website: answer questions, guide visitors, capture leads." },
       { label: 'What I did', value: 'Started on front-end, UX and design. Moved into prompt engineering and Python: tuning responses, shaping the chat experience and scaling the back-end. Ended as tech lead.' },
@@ -719,7 +719,7 @@ const projects = [
         { value: '26', label: 'designed states in one chat widget' },
       ],
       source: 'Project records.',
-      body: "What started as one client's website helper became the agency's own SaaS tool.",
+      body: "It started as a helper on one client's website. It ended up as the agency's own SaaS tool.",
       figures: [
         {
           src: img('ai-chatbot', 'feature-map-26-states.webp'),
@@ -827,7 +827,7 @@ const projects = [
       { label: 'Tools', value: 'Adobe Creative Suite · Figma · AI tools for product scenes' },
     ],
     overview:
-      'A Mumbai protein bar startup came to me early, before they had a brand. They had the product, a long list of flavours and a clear idea of who they wanted to reach. They needed an [[identity]], a [[brand voice]], and [[packaging]] that could hold a lot of flavours without turning into noise. I sat with them to understand the business, then built [[all three]].',
+      'A Mumbai protein bar startup came to me before they even had a brand. They had the product, a long list of flavours and a clear idea of who they wanted to sell to. What they needed was an [[identity]], a [[brand voice]], and [[packaging]] that could fit a lot of flavours without looking like a mess. I sat down with the founders to understand the business, then built [[all three]].',
     glance: [
       { label: 'Brief', value: 'Brand identity, brand voice and packaging for a new protein bar brand.' },
       { label: 'What I did', value: 'Discovery with the founders, identity, voice, wrapper system and retail boxes.' },
@@ -835,7 +835,7 @@ const projects = [
     ],
     challenge: {
       title: 'Fourteen flavours, one brand.',
-      body: 'They had a lot of flavours, from Alphonso Mango to Paan Mint. On a crowded shelf, that many wrappers can easily look like fourteen different brands. I needed one rule that works for every flavour and still reads as KRONCH from across the aisle, next to the big protein brands they were up against.',
+      body: 'They had a lot of flavours, from Alphonso Mango to Paan Mint. Put fourteen wrappers on a crowded shelf and they can easily look like fourteen different brands. I needed one rule that works for every flavour and still reads as KRONCH from across the aisle, right next to the big protein brands they were up against.',
       figures: [
         {
           src: img('kronch', 'mockup-shelf-boxes.webp'),
@@ -926,7 +926,7 @@ const projects = [
       ],
     },
     outcome: {
-      body: 'Delivered the identity, the brand voice and the full packaging system, from single wrappers to retail boxes.',
+      body: 'I handed over the identity, the brand voice and the whole packaging system, from single wrappers to retail boxes.',
       figures: [
         {
           src: img('kronch', 'mockup-shelf.webp'),
@@ -989,7 +989,7 @@ const projects = [
       { label: 'When', value: 'Sept – Nov \'26' },
       { label: 'Stack', value: 'HTML · CSS · JavaScript · Supabase · GitHub Pages · Google Sheets · AI coding tools' },
     ],
-    overview: "Bazariya is a family-run household-goods store in Surat that takes its orders on [[WhatsApp]]. The shop was answering the same questions all day: do you have this, how much is it. The owner wanted a [[catalogue]] customers could browse themselves, and a way to change products and prices without calling a developer. I built a [[mobile-first]] site where customers fill a [[cart]] and the order lands in the shop's WhatsApp as a [[ready-typed message]]. [[No checkout, no payment gateway, no platform fees.]] The owner runs the products from an [[admin panel]], and his edits go straight to the live site.",
+    overview: "Bazariya is a family-run household-goods store in Surat, and it takes its orders on [[WhatsApp]]. They were answering the same two questions all day: do you have this, and how much is it? The owner wanted a [[catalogue]] customers could browse themselves, and a way to change products and prices without calling a developer. I built a [[mobile-first]] site where customers fill a [[cart]] and the order lands in the shop's WhatsApp as a [[ready-typed message]]. [[No checkout, no payment gateway, no platform fees.]] The owner runs the products from an [[admin panel]], and his edits go straight to the live site.",
     glance: [
       { label: 'Brief', value: 'Let customers browse and order without messaging the shop first. Let the owner update products himself.' },
       { label: 'What I did', value: 'Everything technical: architecture, build, admin panel, database, deployment and debugging.' },
@@ -1049,7 +1049,7 @@ const projects = [
         { value: 'Free', label: 'plans for hosting and database' },
       ],
       source: 'Product database, Nov 12 2026.',
-      body: 'The owner can now change products and prices himself, and orders arrive in WhatsApp already typed. We planned to launch before Diwali and went live about a week later.',
+      body: 'The owner now changes products and prices himself, and orders show up in WhatsApp already typed out. We wanted to launch before Diwali. We missed it by about a week.',
       note: 'No order or traffic numbers yet.',
       figures: [
         { src: img('bazariya', 'hero-b-ink-split-layout.webp'), w: 2400, h: 1350, alt: 'Bazariya wordmark with catalogue, admin and WhatsApp orders, next to three phone screens', layout: 'full' },
@@ -1089,7 +1089,7 @@ const projects = [
       { label: 'When', value: 'Jul – Sept 2025' },
       { label: 'Stack', value: 'Python · Shopify GraphQL Bulk API · Shopify REST API (async) · Python multiprocessing · MySQL (phpMyAdmin) · Windows batch file · WebP' },
     ],
-    overview: "A large retailer had over [[28,000 products]] in a spreadsheet and needed them in [[Shopify]]. And that was only the first batch: the same pipeline had to carry a much bigger catalogue later. I mapped what was in the sheet against what they wanted in the store, set up the database and the Shopify store, and wrote the [[Python]] that pushes products straight in. After that, any change in the database reaches the store with [[one click]], from the client's PC or his phone, or overnight on its own. Along the way I cut a full upload from almost [[4 hours to about 15 minutes]], and updating existing products to a few minutes.",
+    overview: "A large retailer had over [[28,000 products]] sitting in a spreadsheet and needed them in [[Shopify]]. And that was just the first batch. The same pipeline had to handle a much bigger catalogue later. I mapped what was in the sheet against what they wanted in the store, set up the database and the Shopify store, and wrote the [[Python]] that pushes products straight in. After that, any change in the database reaches the store with [[one click]], from the client's PC or his phone, or overnight on its own. Along the way I cut a full upload from almost [[4 hours to about 15 minutes]], and updating existing products to a few minutes.",
     glance: [
       { label: 'Brief', value: 'Get 28,000+ products into Shopify, keep them in sync, and be ready for a much bigger catalogue.' },
       { label: 'What I did', value: 'Data mapping, database and store setup, the Python sync, the image pipeline and the speed work.' },
@@ -1097,7 +1097,7 @@ const projects = [
     ],
     challenge: {
       title: 'Built for more than 28,000.',
-      body: "The 28,000 products were only the start, so the pipeline had to hold up at a much bigger scale. Shopify limits how fast you can call its API, so pushing products one at a time was slow, and uploads failed or created duplicates. And the image column didn't hold image files. Every image link was stored as a hexadecimal string.",
+      body: "The 28,000 products were only the start, so the pipeline had to hold up at a much bigger scale. Shopify limits how fast you can call its API, so pushing products one at a time was slow, and uploads failed or created duplicates. And the image column didn't even have image files. Every image link was stored as a hexadecimal string.",
       figures: [
         // HELD until re-export (book cover in image): { src: img('catalogue-pipeline', 'pipeline-and-sync2.webp'), w: 2400, h: 1350, alt: 'Six-stage image pipeline: hex string, decode, base64, WebP, compress, upload to Shopify', caption: 'Hex in. Product photo out.', layout: 'scroll' },
       ],
@@ -1134,7 +1134,7 @@ const projects = [
         { value: '28,000+', label: 'products in the first batch' },
       ],
       source: 'Pipeline run times, before and after.',
-      body: "Delivered and integrated into the client's system, and built to carry a much larger catalogue next.",
+      body: "Delivered and plugged into the client's system, and ready for the much bigger catalogue coming next.",
     },
     reflection: null,
     gallery: [
@@ -1172,7 +1172,7 @@ const projects = [
       { label: 'When', value: 'Feb – Mar 2026' },
       { label: 'Scope', value: 'Desktop and mobile design · 5 pages' },
     ],
-    overview: "A website and mobile design for a US vape brand: home, catalogue, features, contact and legal pages. The brand wanted to look [[loud and colourful]], with [[big type]], [[full-bleed colour]] and a lot of flavours on show, while still carrying the age and legal rules a nicotine product needs. I led the [[product and UX design]]. The client ran out of funding before launch and gave permission to show the work.",
+    overview: "A US vape brand wanted a website that felt [[loud and colourful]]: [[big type]], [[full-bleed colour]] and lots of flavours on show. It also had to handle the age and legal rules that come with a nicotine product. I led the [[product and UX design]] across five pages, on desktop and mobile: home, catalogue, features, contact and legal. The client ran out of funding before launch and gave permission to show the work.",
     glance: [
       { label: 'Brief', value: 'A bold brand site that sells the flavours and handles the legal side properly.' },
       { label: 'What I did', value: 'Led product and UX design across desktop and mobile.' },
@@ -1202,7 +1202,7 @@ const projects = [
     decisions: null,
     outcome: {
       results: [],
-      body: 'The full desktop and mobile design was finished. Funding stopped before it was built, and the client gave permission to show the work here.',
+      body: 'We finished the full desktop and mobile design. Then the funding stopped before it got built. The client was happy for me to show it here.',
     },
     reflection: null,
     gallery: [

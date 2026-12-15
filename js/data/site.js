@@ -13,7 +13,7 @@ const site = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/utsav-jhakhariya-0995a5274' },
     { label: 'Instagram', href: 'https://www.instagram.com/built.by.utsav' },
   ],
-  availability: 'Open to full-time roles and select freelance from January 2027.',
+  availability: 'Looking for a full-time role, and taking on some freelance work from January 2027.',
   year: new Date().getFullYear(),
 };
 

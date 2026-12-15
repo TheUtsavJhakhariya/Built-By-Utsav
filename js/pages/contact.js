@@ -2,6 +2,26 @@
 
 initApp();
 
+// Instagram / LinkedIn / phone rows under the email (same layout as copy-email)
+(() => {
+  const host = $('[data-contact-channels]');
+  if (!host) return;
+  const ig = site.socials.find((s) => s.label === 'Instagram');
+  const li = site.socials.find((s) => s.label === 'LinkedIn');
+  const channels = [
+    ig && { label: '@built.by.utsav', action: '[ Checkout Insta ]', href: ig.href, external: true, cursor: 'Instagram' },
+    li && { label: 'LinkedIn', action: '[ Checkout LinkedIn ]', href: li.href, external: true, cursor: 'LinkedIn' },
+    { label: site.phone.label, action: '[ Call/Text Me ]', href: site.phone.href, external: false, cursor: 'Call' },
+  ].filter(Boolean);
+  host.innerHTML = join(
+    channels,
+    (c) => {
+      const extra = c.external ? ' target="_blank" rel="noopener"' : '';
+      return `<a class="contact__email" href="${esc(c.href)}"${extra} data-cursor="${esc(c.cursor)}"><span>${esc(c.label)}</span><span class="contact__copy">${esc(c.action)}</span></a>`;
+    }
+  );
+})();
+
 // Copy email
 const copyBtn = $('[data-copy-email]');
 const copyLabel = $('[data-copy-label]');

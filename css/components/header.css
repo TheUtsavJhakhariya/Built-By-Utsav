@@ -48,10 +48,12 @@
 
 @media (max-width: 900px) {
   .site-header__clock { display: none; }
+  .site-header__logo .logo { height: 36px; }
 }
 @media (max-width: 759px) {
   .site-nav { display: none; }
   .theme-toggle { display: none; }
   .menu-open { display: block; }
   .site-header { grid-template-columns: minmax(0, 1fr) auto; }
+  .site-header__logo .logo { height: 30px; }
 }
