@@ -31,14 +31,25 @@ const mediaHtml = (img, { priority = false, className = '' } = {}) => {
     </picture>`;
 };
 
+/** Mobile-only stack: several phone-sized images shown instead of one wide image. */
+const mobileStackHtml = (f) =>
+  Array.isArray(f.mobile) && f.mobile.length
+    ? `<div class="figure__mstack">${f.mobile
+        .map((m) => `<img src="${m.src}" alt="${esc(f.alt || '')}"${dimAttrs(m)} loading="lazy" decoding="async" draggable="false">`)
+        .join('')}</div>`
+    : '';
+
 const figure = (f) => {
   if (!f?.src) return '';
-  const layout = layoutOf(f);
+  const stack = mobileStackHtml(f);
+  // With a mobile stack, the wide image only shows on desktop, so no sideways scroll is needed
+  const layout = stack && layoutOf(f) === 'scroll' ? 'full' : layoutOf(f);
   if (layout === 'carousel') return '';
   const caption = captionOf(f);
-  const media = mediaHtml(f);
-  const body =
-    layout === 'scroll'
+  const media = mediaHtml(stack ? { ...f, mobile: undefined } : f);
+  const body = stack
+    ? `<div class="figure__media figure__media--desk">${media}</div>${stack}`
+    : layout === 'scroll'
       ? `<div class="figure__scroll">
           <span class="figure__swipe" aria-hidden="true">Swipe →</span>
           <div class="figure__scroll-track">${media}</div>
@@ -46,7 +57,7 @@ const figure = (f) => {
       : `<div class="figure__media">${media}</div>`;
 
   return `
-    <figure class="figure figure--${layout}" data-reveal>
+    <figure class="figure figure--${layout}${stack ? ' figure--mstack' : ''}" data-reveal>
       ${body}
       ${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}
     </figure>`;

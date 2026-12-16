@@ -10,7 +10,8 @@
  *         'draft' - first pass from project notes; check every line.
  *         (Drafts show a small "Draft copy" tag when opened locally only.)
  *
- * Image object: { src, w, h, alt, caption?, label?, mobile?: {src, w, h}, layout? }
+ * Image object: { src, w, h, alt, caption?, label?, mobile?: {src, w, h} | [{src, w, h}, ...], layout? }
+ *   mobile as an array → those images stack vertically under 760px instead of the main image
  *   layout: 'full' | 'half' | 'side' | 'scroll' | 'carousel' | 'center' | 'icon'  (default 'half'; legacy span:'full' → 'full')
  *   label → slide name under a carousel screen (e.g. "Live scan")
  *   mobile → <picture> art direction under 760px
@@ -109,6 +110,7 @@ const projects = [
           h: 1350,
           alt: 'Eight-screen user flow from idle to thank-you',
           caption: 'The flow, from idle screen to thank-you.',
+          mobile: [{ src: img('ai-skin-analyser', 'skin-audit-user-flow-m1.webp'), w: 1080, h: 1920 }, { src: img('ai-skin-analyser', 'skin-audit-user-flow-m2.webp'), w: 1080, h: 1920 }],
           layout: 'scroll',
         },
       ],
@@ -157,6 +159,7 @@ const projects = [
           h: 1350,
           alt: 'Seven-step diagram of how the skin analyser works',
           caption: 'How it works: one selfie in, one lead out.',
+          mobile: [{ src: img('ai-skin-analyser', 'skin-audit-architecture-m1.webp'), w: 1080, h: 1920 }],
           layout: 'scroll',
         },
       ],
@@ -294,6 +297,7 @@ const projects = [
           h: 1080,
           alt: 'Five screens showing the flow from scan to order',
           caption: 'Point, match, check, ask, order.',
+          mobile: [{ src: img('ai-camera', 'how-it-works-m1.webp'), w: 1080, h: 1920 }, { src: img('ai-camera', 'how-it-works-m2.webp'), w: 1080, h: 1920 }],
           layout: 'scroll',
         },
       ],
@@ -508,6 +512,7 @@ const projects = [
           h: 1350,
           alt: 'How it works diagram',
           caption: 'How a message moves through it.',
+          mobile: [{ src: img('ai-chatbot', 'architecture-m1.webp'), w: 1080, h: 1920 }, { src: img('ai-chatbot', 'architecture-m2.webp'), w: 1080, h: 1920 }],
           layout: 'scroll',
         },
       ],
@@ -867,6 +872,7 @@ const projects = [
           h: 1350,
           alt: 'KRONCH identity sheet with wordmark, type and tagline',
           caption: 'The identity: wordmark, type and tagline.',
+          mobile: [{ src: img('kronch', 'sheet-identity-m1.webp'), w: 1080, h: 1920 }, { src: img('kronch', 'sheet-identity-m2.webp'), w: 1080, h: 1920 }],
           layout: 'scroll',
         },
       ],
@@ -909,6 +915,7 @@ const projects = [
           h: 1350,
           alt: 'KRONCH flavour system sheet with wrapper rule and flavour list',
           caption: 'Same rule, every flavour.',
+          mobile: [{ src: img('kronch', 'sheet-flavours-m1.webp'), w: 1080, h: 1920 }, { src: img('kronch', 'sheet-flavours-m2.webp'), w: 1080, h: 1920 }],
           layout: 'scroll',
         },
       ],

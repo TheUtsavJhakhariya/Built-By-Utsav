@@ -737,3 +737,11 @@
   .case-body { grid-template-columns: minmax(0, 1fr); }
   .case-toc { display: none; }
 }
+
+/* Wide diagrams with phone-sized versions: stack them on mobile */
+.figure__mstack { display: none; }
+@media (max-width: 759px) {
+  .figure--mstack .figure__media--desk { display: none; }
+  .figure--mstack .figure__mstack { display: flex; flex-direction: column; gap: 12px; }
+  .figure__mstack img { display: block; width: 100%; height: auto; }
+}
