@@ -1,0 +1,41 @@
+/* First-visit hero intro: pencil sketch → inked U → full logo → flies into the header.
+   Only active while <html> has .intro-running (set in index.html's <head>). */
+.intro { display: none; }
+
+.intro-running { overflow: hidden; }
+.intro-running .intro {
+  --pencil: #5c5c5c;
+  position: fixed;
+  inset: 0;
+  z-index: 110;               /* above header (50) and curtain (100), below cursor (120) */
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+[data-theme='dark'] .intro { --pencil: #b5b5b5; }
+
+.intro__logo { width: min(74vw, 760px); height: auto; overflow: visible; will-change: transform; }
+
+.intro .guides line { stroke: var(--pencil); stroke-width: .35; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .7; }
+.intro .rough { stroke: var(--pencil); stroke-width: .55; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transform-box: fill-box; transform-origin: center; }
+.intro .r1 { transform: rotate(-1.1deg) translate(.5px, -.4px); }
+.intro .r2 { transform: rotate(.9deg) translate(-.6px, .5px); opacity: .65; }
+.intro .scribble { stroke: var(--pencil); stroke-width: .4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .55; }
+.intro .clean { stroke: currentColor; stroke-width: .8; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.intro .fillU { fill: currentColor; opacity: 0; }
+.intro .ink { fill: currentColor; }
+.intro .row { clip-path: inset(0 100% 0 0); }
+
+.intro__caption {
+  position: absolute; left: 50%; bottom: 12vh; transform: translateX(-50%);
+  font-size: 13px; letter-spacing: .02em; color: var(--mute); white-space: nowrap;
+}
+.intro__caption b { font-weight: 400; color: var(--accent); }
+.intro__skip { position: absolute; right: 28px; bottom: 24px; font-size: 12px; color: var(--mute); }
+
+/* Hide what the intro hands off to, then bring it in */
+.intro-running .site-header__logo { opacity: 0; }
+.intro-running .work-hero { opacity: 0; transform: translateY(28px); }
+.intro-done .work-hero { transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }

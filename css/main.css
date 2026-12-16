@@ -8,6 +8,7 @@
 @import './components/menu.css';
 @import './components/curtain.css';
 @import './components/cursor.css';
+@import './components/intro.css';
 
 @import './pages/work.css';
 @import './pages/case-study.css';
