@@ -96,6 +96,8 @@
         html.classList.add('intro-done');
         intro.remove();
       };
+    // Failsafe: if the browser isn't painting frames, onfinish never fires.
+    setTimeout(finishNow, 1800);
   }
 
   function skip() {
@@ -108,7 +110,7 @@
   // Background tabs pause animations, which would leave the overlay stuck. If the page
   // is hidden at start or gets hidden mid-way, drop the intro and show the page as normal.
   function finishNow() {
-    if (finished && !intro.isConnected) return;
+    if (!intro.isConnected) return;
     finished = true;
     stopBoil();
     timers.forEach(clearTimeout);
@@ -123,5 +125,6 @@
   intro.addEventListener('click', skip);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') skip(); });
   try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+  setTimeout(finishNow, 8000); // hard cap: the page is never locked for longer than this
   play();
 })();
