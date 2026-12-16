@@ -1142,7 +1142,7 @@ const projects = [
   // ─────────────────────────────────────────────────────────────── 07
   {
     slug: 'nova-max',
-    status: 'draft',
+    status: 'ready',
     title: 'Nova Max',
     sub: 'Colour-field brand site',
     category: 'Web & Commerce',
