@@ -105,6 +105,21 @@
     handoff();
   }
 
+  // Background tabs pause animations, which would leave the overlay stuck. If the page
+  // is hidden at start or gets hidden mid-way, drop the intro and show the page as normal.
+  function finishNow() {
+    if (finished && !intro.isConnected) return;
+    finished = true;
+    stopBoil();
+    timers.forEach(clearTimeout);
+    anims.forEach((a) => a.cancel());
+    html.classList.remove('intro-running');
+    html.classList.add('intro-done');
+    intro.remove();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) finishNow(); });
+  if (document.hidden) { finishNow(); return; }
+
   intro.addEventListener('click', skip);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') skip(); });
   try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
