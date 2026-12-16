@@ -39,3 +39,27 @@
 
 @keyframes curIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @keyframes curOut { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+
+/* ---------- Echo transition (js/components/transitions.js) ---------- */
+.fx { position: fixed; inset: 0; z-index: 101; pointer-events: none; }
+.fx.is-busy { pointer-events: auto; }
+.fx-ink { position: fixed; inset: 0; background: var(--ink); }
+.fx-br { position: fixed; width: 14px; border: 2px solid var(--accent); z-index: 2; }
+.fx-br--l { border-right: 0; }
+.fx-br--r { border-left: 0; }
+
+/* Curtain held in place (no slide) while the echo hands over */
+.curtain.is-covered { visibility: visible; transform: none; animation: none; pointer-events: auto; }
+
+/* On arrival, before JS runs, show the bracket frame that the last page ended on */
+.is-arriving .curtain::before,
+.is-arriving .curtain::after {
+  content: '';
+  position: fixed;
+  top: 16px;
+  bottom: 16px;
+  width: 14px;
+  border: 2px solid var(--accent);
+}
+.is-arriving .curtain::before { left: 16px; border-right: 0; }
+.is-arriving .curtain::after { right: 16px; border-left: 0; }
