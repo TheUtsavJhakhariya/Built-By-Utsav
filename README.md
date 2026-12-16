@@ -131,12 +131,14 @@ It never shows on a live domain. Search for `TODO(utsav)` to find open questions
 - No invented numbers. Every metric has a `source`.
 - No client names without permission. Personal work is labelled personal.
 
-## Share pages (link previews)
+## Case study pages
 
-LinkedIn, X and WhatsApp don't run JavaScript, so they can't see what `case-study.html?p=...` fills in.
-Each case study also has a small page at the root - `kronch.html`, `ai-camera.html` and so on - that holds
-its own title, description and preview image (`images/share/<slug>.jpg`, 1200x630) and then sends the
-visitor straight on to the real case study. Share these links: **builtbyutsav.com/kronch**.
+Each case study is its own page at the site root - `kronch.html`, `ai-camera.html` and so on - which
+GitHub Pages serves as **builtbyutsav.com/kronch**. The content still comes from `js/data/projects.js`;
+the page file only adds the `<head>` details that link previews need (LinkedIn, X and WhatsApp don't run
+JavaScript): title, description and preview image (`images/share/<slug>.jpg`, 1200x630).
+Old `case-study.html?p=kronch` links forward to the new address.
 
-Adding a case study? Copy one of these files, change the slug, title, description and image, and add a
-1200x630 JPG to `images/share/`.
+Adding a case study: copy one of these files to `<slug>.html`, change `data-slug` on `<body>` and the
+title, description, URLs and image in `<head>`, and add a 1200x630 JPG to `images/share/`.
+Changed the page layout (header, footer, scripts)? Make the same change in every case study file.

@@ -2,15 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Share page for link previews (LinkedIn, X, WhatsApp...). They don't run JavaScript,
-       so each case study needs its own title, description and image here.
-       Visitors are sent straight on to the real case study. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Utsav Jhakhariya">
+<link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/brand/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+<script>
+  // Set theme before first paint to avoid a light/dark flash.
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  // Cover the page straight away if we arrived through the curtain transition.
+  try { if (sessionStorage.getItem('curtain')) document.documentElement.classList.add('is-arriving'); } catch (e) {}
+</script>
+
   <title>aeroPUFF: Packaging system - Built by Utsav</title>
   <meta name="description" content="A disposable vape brand, from logo to dieline. A case study by Utsav Jhakhariya.">
+  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0C0C0C" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://builtbyutsav.com/aeropuff">
-  <link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="images/brand/favicon-48.png" type="image/png" sizes="48x48">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Built by Utsav">
   <meta property="og:title" content="aeroPUFF: Packaging system - Built by Utsav">
@@ -19,15 +27,124 @@
   <meta property="og:image" content="https://builtbyutsav.com/images/share/aeropuff.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="aeroPUFF case study cover">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="aeroPUFF: Packaging system - Built by Utsav">
   <meta name="twitter:description" content="A disposable vape brand, from logo to dieline. A case study by Utsav Jhakhariya.">
   <meta name="twitter:image" content="https://builtbyutsav.com/images/share/aeropuff.jpg">
-  <script>location.replace('case-study.html?p=aeropuff' + location.hash);</script>
-  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#000;font:16px system-ui,sans-serif}a{color:#ec5e27}</style>
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="9d5f4454-fdac-4469-a6c1-6756d8c519a4" data-domains="builtbyutsav.com"></script>
 </head>
-<body>
-  <p><a href="case-study.html?p=aeropuff">[ aeroPUFF - open the case study ]</a></p>
+<body data-page="work" data-template="case-study" data-slug="aeropuff" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <a class="site-header__logo" href="./" data-cursor="Index" data-transition="Selected work" aria-label="Built by Utsav - home">
+    <img class="logo logo--light" src="images/brand/union.svg" alt="Built by Utsav" width="176" height="44">
+    <img class="logo logo--dark" src="images/brand/union-dark.svg" alt="" width="176" height="44">
+  </a>
+
+  <nav class="site-nav" aria-label="Main">
+    <a class="pill" href="./" data-nav="work" data-transition="Selected work">[ Work ]</a>
+    <a class="pill" href="approach.html" data-nav="approach" data-transition="Approach">[ Approach ]</a>
+    <a class="pill" href="contact.html" data-nav="contact" data-transition="Contact">[ Contact ]</a>
+  </nav>
+
+  <div class="site-header__end">
+    <span class="site-header__clock">London, ON - <span data-clock>--:--</span></span>
+    <button class="theme-toggle" type="button" data-theme-toggle data-cursor="Theme" aria-label="Toggle dark mode">
+      <span class="theme-toggle__track"><span class="theme-toggle__knob"></span></span>
+      <span data-theme-label>Light</span>
+    </button>
+    <button class="menu-open" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu">[ Menu ]</button>
+  </div>
+</header>
+
+
+  <div class="read-progress" data-progress aria-hidden="true"></div>
+
+  <!-- Filled by js/pages/case-study.js from js/data/projects.js (?p=<slug>) -->
+  <main id="main" class="page" data-case-root>
+    <noscript><p class="pad-x">This case study needs JavaScript. <a href="index.html">Back to all work</a>.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+  <div class="site-footer__top">
+    <a class="site-footer__cta" href="contact.html" data-cursor="Say hello" data-transition="Contact">
+      Got something to build? Tell me →
+    </a>
+    <div class="site-footer__links">
+      <a href="./" data-transition="Selected work">[ Work ]</a>
+      <a href="approach.html" data-transition="Approach">[ Approach ]</a>
+      <a href="contact.html" data-transition="Contact">[ Contact ]</a>
+      <span data-socials></span>
+      <a href="#top" data-to-top>[ Top ↑ ]</a>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <img class="site-footer__logo logo logo--light" src="images/brand/union.svg" alt="Built by Utsav" width="320" height="80" loading="lazy">
+    <img class="site-footer__logo logo logo--dark" src="images/brand/union-dark.svg" alt="" width="320" height="80" loading="lazy">
+    <div class="site-footer__meta">
+      <span>London, ON - <span data-clock>--:--</span></span>
+      <span>© <span data-year></span> Built by Utsav</span>
+    </div>
+  </div>
+</footer>
+
+  <!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu" data-menu hidden>
+  <div class="mobile-menu__top">
+    <span class="mobile-menu__clock">London, ON - <span data-clock>--:--</span></span>
+    <button type="button" data-menu-close>[ Close ]</button>
+  </div>
+  <nav class="mobile-menu__nav" aria-label="Mobile">
+    <a href="./" data-transition="Selected work"><span>01</span>Work</a>
+    <a href="approach.html" data-transition="Approach"><span>02</span>Approach</a>
+    <a href="contact.html" data-transition="Contact"><span>03</span>Contact</a>
+  </nav>
+  <div class="mobile-menu__bottom">
+    <span data-socials></span>
+    <button type="button" data-theme-toggle>[ <span data-theme-label>Light</span> ]</button>
+  </div>
+</div>
+
+<!-- Page transition curtain -->
+<div class="curtain" data-curtain aria-hidden="true">
+  <span class="curtain__sub" data-curtain-sub>
+    <img class="curtain__logo curtain__logo--on-ink" src="images/brand/union-dark.svg" alt="Built by Utsav" width="176" height="44">
+    <img class="curtain__logo curtain__logo--on-bg" src="images/brand/union.svg" alt="" width="176" height="44">
+  </span>
+  <span class="curtain__label"><span data-curtain-label></span><span class="caret"></span></span>
+</div>
+<script>
+try {
+  var raw = sessionStorage.getItem('curtain');
+  if (raw && raw !== '1') {
+    var p = JSON.parse(raw);
+    var l = document.querySelector('[data-curtain-label]');
+    if (l && p.label) l.textContent = p.label;
+  }
+} catch (e) {}
+</script>
+
+<!-- Custom cursor (fine pointers only) -->
+<div class="cursor" data-cursor-el aria-hidden="true"><div class="cursor__box" data-cursor-box></div></div>
+
+  <!-- Scripts: plain files, loaded in order. No build step. -->
+  <script defer src="js/core/dom.js"></script>
+  <script defer src="js/core/routes.js"></script>
+  <script defer src="js/data/site.js"></script>
+  <script defer src="js/data/projects.js"></script>
+  <script defer src="js/data/method.js"></script>
+  <script defer src="js/components/site-info.js"></script>
+  <script defer src="js/components/header.js"></script>
+  <script defer src="js/components/menu.js"></script>
+  <script defer src="js/components/theme.js"></script>
+  <script defer src="js/components/clock.js"></script>
+  <script defer src="js/components/cursor.js"></script>
+  <script defer src="js/components/reveal.js"></script>
+  <script defer src="js/components/transitions.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/pages/case-study.js"></script>
 </body>
 </html>

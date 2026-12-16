@@ -378,7 +378,7 @@ function renderCase(p) {
   const total = pad2(projects.length);
 
   document.title = `${p.title} - Built by Utsav`;
-  const canonical = `https://builtbyutsav.com/case-study.html?p=${encodeURIComponent(p.slug)}`;
+  const canonical = `https://builtbyutsav.com/${encodeURIComponent(p.slug)}`;
   const coverAbs = p.cover?.src
     ? (p.cover.src.startsWith('http') ? p.cover.src : `https://builtbyutsav.com/${p.cover.src.replace(/^\.\//, '')}`)
     : 'https://builtbyutsav.com/images/brand/og-share.jpg';
