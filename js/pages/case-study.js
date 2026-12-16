@@ -403,7 +403,7 @@ function renderCase(p) {
   root.innerHTML = `
     <section class="case-hero pad-x">
       <div class="label-row">
-        <a class="case-hero__back" href="index.html" data-transition="Selected work">[ ← All work ]</a>
+        <a class="case-hero__back" href="./" data-transition="Selected work">[ ← All work ]</a>
         <span>Case study ${pad2(index + 1)} / ${total}${draft}</span>
       </div>
       <div class="case-hero__titles">
@@ -465,7 +465,7 @@ function renderMissing() {
     <section class="case-missing pad-x">
       <span class="label">[ 404 ]</span>
       <h1 class="display">That case study isn't here.</h1>
-      <a class="link-underline" href="index.html" data-transition="Selected work">[ ← All work ]</a>
+      <a class="link-underline" href="./" data-transition="Selected work">[ ← All work ]</a>
     </section>`;
 }
 

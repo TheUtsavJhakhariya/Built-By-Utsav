@@ -19,6 +19,6 @@ const site = {
 // Main navigation. `page` must match <body data-page="..."> on each HTML page.
 const nav = [
   { page: 'work', label: 'Work', href: './' },
-  { page: 'approach', label: 'Approach', href: 'approach.html' },
-  { page: 'contact', label: 'Contact', href: 'contact.html' },
+  { page: 'approach', label: 'Approach', href: 'approach' },
+  { page: 'contact', label: 'Contact', href: 'contact' },
 ];
