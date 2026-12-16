@@ -25,7 +25,7 @@ css/
 
 js/
   data/projects.js  ★ ALL case study text + image picks. Edit copy here.
-  data/site.js      Email, phone, socials, location, role line
+  data/site.js      Email, socials, location, role line
   data/method.js    Approach page content
   core/             Small helpers ($, esc, join…) and URL helpers
   components/       Header, menu, theme, clock, cursor, reveal, page transitions
@@ -130,3 +130,13 @@ It never shows on a live domain. Search for `TODO(utsav)` to find open questions
 
 - No invented numbers. Every metric has a `source`.
 - No client names without permission. Personal work is labelled personal.
+
+## Share pages (link previews)
+
+LinkedIn, X and WhatsApp don't run JavaScript, so they can't see what `case-study.html?p=...` fills in.
+Each case study also has a small page at the root - `kronch.html`, `ai-camera.html` and so on - that holds
+its own title, description and preview image (`images/share/<slug>.jpg`, 1200x630) and then sends the
+visitor straight on to the real case study. Share these links: **builtbyutsav.com/kronch**.
+
+Adding a case study? Copy one of these files, change the slug, title, description and image, and add a
+1200x630 JPG to `images/share/`.

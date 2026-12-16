@@ -4,11 +4,10 @@ const site = {
   name: 'Built by Utsav',
   owner: 'Utsav Jhakhariya',
   roleLine: 'AI Developer · Product & UX · Web Dev · Technical PM',
-  location: 'Ontario, CA',
-  locationShort: 'Ontario, CA',
+  location: 'London, ON',
+  locationShort: 'London, ON',
   timeZone: 'America/Toronto',
   email: 'builtbyutsav@gmail.com',
-  phone: { label: '+1.647.409.6236', href: 'tel:+16474096236' },
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/utsav-jhakhariya-0995a5274' },
     { label: 'Instagram', href: 'https://www.instagram.com/built.by.utsav' },

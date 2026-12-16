@@ -8,7 +8,6 @@ function initSiteInfo() {
   $$('[data-role-line]').forEach((el) => (el.textContent = `[ ${site.roleLine} ]`));
   $$('[data-email]').forEach((el) => (el.textContent = site.email));
   $$('[data-availability]').forEach((el) => (el.textContent = site.availability));
-  $$('[data-phone]').forEach((el) => { el.href = site.phone.href; el.textContent = `[ ${site.phone.label} ]`; });
   $$('[data-to-top]').forEach((el) =>
     el.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); })
   );

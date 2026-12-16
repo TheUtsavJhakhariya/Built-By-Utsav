@@ -1,5 +1,5 @@
 // Contact page: copy email, check the form, then send it through Web3Forms.
-// Web3Forms form "Built by Utsav - Contact" (account utsavj277@gmail.com) - messages land in that inbox.
+// Web3Forms form "Built by Utsav - Contact" - messages land in the inbox it's set up under.
 // The key is safe to keep in front-end code - it only lets people send to your inbox.
 const WEB3FORMS_KEY = '5e7c1bce-89f9-4a38-8c7c-c92bff35448b';
 
@@ -14,7 +14,6 @@ initApp();
   const channels = [
     ig && { label: '@built.by.utsav', action: '[ Checkout Insta ]', href: ig.href, external: true, cursor: 'Instagram' },
     li && { label: 'LinkedIn', action: '[ Checkout LinkedIn ]', href: li.href, external: true, cursor: 'LinkedIn' },
-    { label: site.phone.label, action: '[ Call/Text Me ]', href: site.phone.href, external: false, cursor: 'Call' },
   ].filter(Boolean);
   host.innerHTML = join(
     channels,
