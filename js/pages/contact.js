@@ -41,11 +41,24 @@ const sent = $('[data-form-sent]');
 form.addEventListener('input', () => (error.textContent = ''));
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const data = Object.fromEntries(new FormData(form));
-  if (data.botcheck) return; // honeypot: bots fill hidden fields, people don't
-  if (!data.name.trim()) return (error.textContent = 'Add your name.');
-  if (!/^\S+@\S+\.\S+$/.test(data.email)) return (error.textContent = 'That email looks off.');
-  if (!data.message.trim()) return (error.textContent = 'Add a short message.');
+  const raw = Object.fromEntries(new FormData(form));
+  if (raw.botcheck) return; // honeypot: bots fill hidden fields, people don't
+  // Clean and cap every field (the HTML maxlength can be removed in devtools).
+  // Name goes into the email subject, so it's kept to one plain line.
+  const oneLine = (v, max) => String(v || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max);
+  const data = {
+    name: oneLine(raw.name, 100),
+    email: oneLine(raw.email, 254),
+    message: String(raw.message || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, 4000),
+  };
+  if (!data.name) return (error.textContent = 'Add your name.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) return (error.textContent = 'That email looks off.');
+  if (data.message.length < 2) return (error.textContent = 'Add a short message.');
+  // One send per minute from this browser, so the button can't be hammered.
+  try {
+    const last = Number(localStorage.getItem('contactSentAt') || 0);
+    if (Date.now() - last < 60000) return (error.textContent = 'Message already sent. Give it a minute.');
+  } catch (e) {}
 
   const btn = form.querySelector('button[type="submit"]');
   const label = btn.textContent;
@@ -63,11 +76,12 @@ form.addEventListener('submit', async (e) => {
         name: data.name,
         email: data.email, // lets you hit Reply in Gmail and answer them directly
         message: data.message,
-        page: location.href,
+        page: location.origin + location.pathname, // no query string or hash in the email
       }),
     });
     const json = await res.json();
     if (!res.ok || !json.success) throw new Error(json.message || 'Send failed');
+    try { localStorage.setItem('contactSentAt', String(Date.now())); } catch (e) {}
     form.hidden = true;
     sent.hidden = false;
   } catch (err) {

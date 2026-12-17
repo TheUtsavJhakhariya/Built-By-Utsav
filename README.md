@@ -142,3 +142,11 @@ Old `case-study.html?p=kronch` links forward to the new address.
 Adding a case study: copy one of these files to `<slug>.html`, change `data-slug` on `<body>` and the
 title, description, URLs and image in `<head>`, and add a 1200x630 JPG to `images/share/`.
 Changed the page layout (header, footer, scripts)? Make the same change in every case study file.
+
+## Security policy (read before editing an inline `<script>`)
+
+Every page has a `Content-Security-Policy` meta tag near the top of `<head>`. It only lets scripts run from this site, Umami, and four inline `<script>` blocks matched by their sha256 hash.
+
+If you change the text of any inline `<script>` (even a space), that script gets blocked. Fix: open the page, check the browser console for the CSP error. It prints the new `sha256-...` value. Swap it into the meta tag on every page.
+
+New outside service (fonts, embeds, another analytics tool)? Add its domain to the matching line of the policy, or it won't load.
