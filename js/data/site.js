@@ -9,7 +9,7 @@ const site = {
   timeZone: 'America/Toronto',
   email: 'builtbyutsav@gmail.com',
   socials: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/utsav-jhakhariya-0995a5274' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/utsavjhakhariya' },
     { label: 'Instagram', href: 'https://www.instagram.com/built.by.utsav' },
   ],
   availability: 'Available for freelance projects.',
