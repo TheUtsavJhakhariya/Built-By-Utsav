@@ -29,3 +29,44 @@
 
 /* Contact page: the form already asks, so no footer call-to-action */
 [data-page="contact"] .site-footer__cta { display: none; }
+
+/* Footer pit - tech chips with physics (js/components/footer-pit.js) */
+.site-footer__pit {
+  position: relative;
+  min-height: clamp(170px, 15vw, 220px);
+  height: clamp(170px, 15vw, 220px);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pit-stage { position: absolute; inset: 0; }
+.pit-chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: .72em 1.25em;
+  border-radius: 999px;
+  font-size: clamp(12px, 1.05vw, 15px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform;
+}
+.pit-chip.is-live { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .pit-chip { cursor: grab; }
+  .pit-chip:active { cursor: grabbing; }
+}
+.pit-chip--0 { background: var(--accent); color: #fff; }
+.pit-chip--1 { background: var(--soft); color: var(--ink); }
+.pit-chip--2 { background: var(--ink); color: var(--bg); }
+.pit-chip--3 { background: color-mix(in srgb, var(--accent) 15%, var(--bg)); color: var(--accent); }
+.pit-chip--4 { background: color-mix(in srgb, var(--ink) 6%, var(--bg)); color: var(--ink); }
+
+/* Reduced motion / no physics: a plain wrapped row */
+.site-footer__pit.is-static { height: auto; min-height: 0; overflow: visible; }
+.site-footer__pit.is-static .pit-stage { position: static; display: flex; flex-wrap: wrap; gap: 8px; }
+.site-footer__pit.is-static .pit-chip { position: static; opacity: 1; cursor: default; }

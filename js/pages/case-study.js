@@ -403,7 +403,7 @@ function renderCase(p) {
   root.innerHTML = `
     <section class="case-hero pad-x">
       <div class="label-row">
-        <a class="case-hero__back" href="./" data-transition="Selected work">[ ← All work ]</a>
+        <a class="case-hero__back" href="./" data-transition="Selected work">[ All work ]</a>
         <span>Case study ${pad2(index + 1)} / ${total}${draft}</span>
       </div>
       <div class="case-hero__titles">
@@ -445,6 +445,7 @@ function renderCase(p) {
   initScrollEffects();
   initCarousels();
   initFlavourStage(p.flavours?.items || []);
+  initOdometers();
   initLightbox({
     gallery: (p.gallery || []).filter((g) => g?.src),
     flavours: (p.flavours?.items || []).map((item) => ({
@@ -465,7 +466,7 @@ function renderMissing() {
     <section class="case-missing pad-x">
       <span class="label">[ 404 ]</span>
       <h1 class="display">That case study isn't here.</h1>
-      <a class="link-underline" href="./" data-transition="Selected work">[ ← All work ]</a>
+      <a class="link-underline" href="./" data-transition="Selected work">[ All work ]</a>
     </section>`;
 }
 
@@ -949,3 +950,32 @@ function initLightbox(sets) {
 /* ── Go ── */
 if (!project) renderMissing();
 else renderCase(project);
+
+/**
+ * Odometer for the outcome numbers ("300", "2,370+", "1 → 4"...). Each digit is a 0-9 column
+ * that rolls to its value, and only once that number is actually on screen.
+ * Screen readers get the plain value; reduced motion leaves the numbers as they are.
+ */
+function initOdometers() {
+  if (reducedMotion()) return;
+  const values = $$('.result__value').filter((v) => /\d/.test(v.textContent));
+  if (!values.length) return;
+  const digits = '0123456789'.split('');
+  values.forEach((v) => {
+    const text = v.textContent;
+    v.innerHTML = `<span class="sr-only">${esc(text)}</span><span class="odo" aria-hidden="true">${[...text]
+      .map((ch) => (/\d/.test(ch)
+        ? `<span class="odo__digit"><span class="odo__ghost">${ch}</span><span class="odo__col" data-d="${ch}">${digits.map((n) => `<span>${n}</span>`).join('')}</span></span>`
+        : `<span>${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`))
+      .join('')}</span>`;
+  });
+  const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    io.unobserve(entry.target);
+    $$('.odo__col', entry.target).forEach((col, i) => {
+      col.style.transitionDelay = `${150 + i * 90}ms`;
+      col.style.transform = `translateY(-${Number(col.dataset.d) * 10}%)`;
+    });
+  }), { threshold: 0.75 });
+  values.forEach((v) => io.observe(v));
+}

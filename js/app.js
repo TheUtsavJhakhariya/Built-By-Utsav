@@ -24,6 +24,8 @@ function initApp() {
   initClock();
   initCursor();
   initTransitions();
+  initBrackets();
+  initFooterPit();
   initImageProtection();
 }
 

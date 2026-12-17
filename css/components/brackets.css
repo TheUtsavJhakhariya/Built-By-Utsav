@@ -1,0 +1,14 @@
+/* Bracket breathe - brackets ease apart on hover (spans added by js/components/brackets.js). */
+.brk { display: inline-block; transition: transform .45s var(--ease-out); }
+.brk__label { transition: color .3s ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(a, button, [data-copy-label]):hover > .brk--l,
+  :is(a, button):hover [data-copy-label] > .brk--l { transform: translateX(-5px); }
+  :is(a, button, [data-copy-label]):hover > .brk--r,
+  :is(a, button):hover [data-copy-label] > .brk--r { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brk { transition: none; }
+}

@@ -51,7 +51,7 @@ function renderIndex() {
       ${imgTag(cover, 'project-row__cover')}
       <span class="project-row__title">${esc(p.title)}</span>
       <span class="project-row__kind">${esc(p.kind)}<br><span class="mute">${esc(p.role)}</span></span>
-      <span class="project-row__year">${esc(p.year)} ↗</span>
+      <span class="project-row__year">${esc(p.year)} <span class="project-row__arrow">↗</span></span>
     </a>`;
     }
   );
@@ -100,23 +100,77 @@ $$('[data-view]').forEach((b) =>
   b.addEventListener('click', () => { state.view = b.dataset.view; render(); })
 );
 
-// Floating preview image on the index (mouse users only)
+// Floating preview on the index (mouse users only).
+// One card chases the cursor with a lag, leans and skews into its speed,
+// and slides vertically between project images instead of swapping them.
 if (finePointer()) {
-  floatEl.innerHTML = join(numbered, (p) => {
-    const thumb = thumbOf(p);
-    const dims = thumb?.w && thumb?.h ? ` width="${thumb.w}" height="${thumb.h}"` : '';
-    return `<img src="${thumb.src}" alt="" data-slug="${p.slug}"${dims} loading="lazy" decoding="async" draggable="false">`;
-  });
+  const calm = reducedMotion();
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const ease = calm ? 0.35 : 0.1;
+  let built = false, active = false, running = false, shownSlug = '';
+  let mx = 0, my = 0, x = 0, y = 0, rot = 0, skew = 0, hiddenSince = 0;
+  let strip = null;
+
+  // Build the image strip on first hover so the page load stays light.
+  const build = () => {
+    if (built) return;
+    built = true;
+    floatEl.innerHTML = `<div class="float-preview__strip">${join(numbered, (p) => {
+      const t = thumbOf(p);
+      if (!t?.src) return '<div class="float-preview__slide"></div>';
+      const dims = t.w && t.h ? ` width="${t.w}" height="${t.h}"` : '';
+      return `<div class="float-preview__slide"><img src="${t.src}" alt=""${dims} decoding="async" draggable="false"></div>`;
+    })}</div>`;
+    strip = $('.float-preview__strip', floatEl);
+  };
+
+  const tick = () => {
+    const nx = x + (mx - x) * ease;
+    const ny = y + (my - y) * ease;
+    const vx = nx - x;
+    x = nx;
+    y = ny;
+    if (!calm) {
+      rot += (clamp(vx * 0.6, -14, 14) - rot) * 0.15;
+      skew += (clamp(vx * 0.4, -10, 10) - skew) * 0.15;
+    }
+    floatEl.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${rot}deg) skewX(${-skew}deg)`;
+    const settled = Math.abs(mx - x) < 0.1 && Math.abs(my - y) < 0.1 && Math.abs(rot) < 0.05 && Math.abs(skew) < 0.05;
+    if (active || !settled) requestAnimationFrame(tick);
+    else running = false;
+  };
+  const run = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+
   window.addEventListener('mousemove', (e) => {
-    floatEl.style.transform = `translate(${e.clientX + 30}px, ${e.clientY - 120}px)`;
-  });
+    mx = e.clientX;
+    my = e.clientY;
+    if (active) run();
+  }, { passive: true });
+
   indexEl.addEventListener('mouseover', (e) => {
     const row = e.target.closest('.project-row');
     if (!row) return;
-    floatEl.classList.add('is-on');
-    $$('img', floatEl).forEach((img) => img.classList.toggle('is-active', img.dataset.slug === row.dataset.slug));
+    build();
+    if (!active) {
+      // Card was fully hidden: start it under the cursor instead of flying in from its old spot.
+      if (performance.now() - hiddenSince > 550) { x = mx; y = my; rot = 0; skew = 0; }
+      active = true;
+      floatEl.classList.add('is-on');
+      run();
+    }
+    if (row.dataset.slug === shownSlug) return;
+    shownSlug = row.dataset.slug;
+    const i = Math.max(0, numbered.findIndex((p) => p.slug === shownSlug));
+    strip.style.transform = `translateY(${-i * 100}%)`;
   });
-  indexEl.addEventListener('mouseleave', () => floatEl.classList.remove('is-on'));
+
+  indexEl.addEventListener('mouseleave', () => {
+    active = false;
+    shownSlug = '';
+    hiddenSince = performance.now();
+    floatEl.classList.remove('is-on');
+    run();
+  });
 }
 
 // "Same method" teaser
