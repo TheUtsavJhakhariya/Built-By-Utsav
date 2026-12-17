@@ -19,8 +19,8 @@
   font-size: 13px;
   font-weight: 500;
 }
-.site-footer__links a { transition: opacity .3s; }
-.site-footer__links a:hover { opacity: .5; }
+.site-footer__links a { transition: color .3s ease; }
+.site-footer__links a:hover { color: var(--accent); }
 .site-footer__links [data-socials] { display: contents; }
 
 .site-footer__bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
@@ -30,13 +30,16 @@
 /* Contact page: the form already asks, so no footer call-to-action */
 [data-page="contact"] .site-footer__cta { display: none; }
 
-/* Footer pit - tech chips with physics (js/components/footer-pit.js) */
+/* Footer pit - tech chips with physics, as a background layer behind the whole footer
+   (js/components/footer-pit.js). Footer content sits on top and works as normal. */
+.site-footer { position: relative; isolation: isolate; overflow: hidden; }
+.site-footer__top, .site-footer__bottom { position: relative; z-index: 1; }
 .site-footer__pit {
-  position: relative;
-  min-height: clamp(170px, 15vw, 220px);
-  height: clamp(170px, 15vw, 220px);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
-  touch-action: pan-y;
+  pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -56,17 +59,9 @@
   will-change: transform;
 }
 .pit-chip.is-live { opacity: 1; }
-@media (hover: hover) and (pointer: fine) {
-  .pit-chip { cursor: grab; }
-  .pit-chip:active { cursor: grabbing; }
-}
 .pit-chip--0 { background: var(--accent); color: #fff; }
 .pit-chip--1 { background: var(--soft); color: var(--ink); }
-.pit-chip--2 { background: var(--ink); color: var(--bg); }
+.pit-chip--2 { background: color-mix(in srgb, var(--ink) 13%, var(--bg)); color: var(--ink); }
 .pit-chip--3 { background: color-mix(in srgb, var(--accent) 15%, var(--bg)); color: var(--accent); }
 .pit-chip--4 { background: color-mix(in srgb, var(--ink) 6%, var(--bg)); color: var(--ink); }
-
-/* Reduced motion / no physics: a plain wrapped row */
-.site-footer__pit.is-static { height: auto; min-height: 0; overflow: visible; }
-.site-footer__pit.is-static .pit-stage { position: static; display: flex; flex-wrap: wrap; gap: 8px; }
-.site-footer__pit.is-static .pit-chip { position: static; opacity: 1; cursor: default; }
+.site-footer__pit.is-static { display: none; }

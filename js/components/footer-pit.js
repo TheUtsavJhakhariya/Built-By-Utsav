@@ -1,7 +1,8 @@
 // Footer "pit": the tech stack as chips that drop in with physics once the footer scrolls into view.
-// Mouse: the cursor shoves chips, and you can grab and throw them. Touch: tap a chip to bounce it;
-// page scrolling is never blocked. Chips are fenced inside the pit, so they never cover the footer text.
-// Reduced motion (or if the physics script fails to load): chips sit in a plain wrapped row.
+// The pit is a background layer behind the whole footer; the footer content sits on top and works as before.
+// Mouse: the cursor shoves chips anywhere in the footer, and you can grab and throw them (not from links).
+// Touch: tap a chip to bounce it; page scrolling is never blocked.
+// Reduced motion (or if the physics script fails to load): no chips.
 // Physics: js/vendor/matter.min.js (matter-js 0.19, MIT), loaded only when the footer gets close.
 
 const FOOTER_CHIPS = [
@@ -38,10 +39,10 @@ function initFooterPit() {
     pit.innerHTML = `<div class="pit-stage">${join(FOOTER_CHIPS.slice(0, chipCount()), (t, i) => `<span class="pit-chip pit-chip--${i % 5}">${esc(t)}</span>`)}</div>`;
     return $('.pit-stage', pit);
   };
+  const host = pit.closest('.site-footer') || pit.parentElement;
   const goStatic = () => {
     pit.classList.add('is-static');
-    pit.style.height = '';
-    freshStage();
+    pit.innerHTML = '';
   };
 
   if (reducedMotion()) { goStatic(); return; }
@@ -82,12 +83,12 @@ function initFooterPit() {
     lastW = pit.clientWidth;
     const W = lastW;
 
-    // Make the pit tall enough for the pile at this width.
     const sizes = els.map((el) => [el.offsetWidth, el.offsetHeight]);
     const chipH = sizes[0]?.[1] || 40;
-    const rows = Math.ceil((sizes.reduce((a, [w]) => a + w + 6, 0) * 1.3) / W);
-    pit.style.height = `${Math.max(parseFloat(getComputedStyle(pit).minHeight) || 0, rows * chipH + chipH * 2.2)}px`;
     const H = pit.clientHeight;
+    const off = new AbortController();
+    const on = (type, fn) => host.addEventListener(type, fn, { signal: off.signal, passive: true });
+    const onLink = (e) => !!e.target.closest?.('a, button, input, textarea, select, label');
 
     const engine = Engine.create();
     engine.gravity.y = 1;
@@ -126,20 +127,24 @@ function initFooterPit() {
     }));
 
     let mc = null;
+    let mouse = null;
     if (finePointer()) {
-      const mouse = Mouse.create(stage);
-      // Matter grabs the scroll wheel by default; give it back to the page.
-      ['mousewheel', 'DOMMouseScroll', 'wheel'].forEach((n) => stage.removeEventListener(n, mouse.mousewheel));
+      // The whole footer is the touch surface; the pit itself sits behind the content.
+      mouse = Mouse.create(host);
+      // Matter grabs the scroll wheel and touches by default; give them back to the page.
+      ['mousewheel', 'DOMMouseScroll', 'wheel'].forEach((n) => host.removeEventListener(n, mouse.mousewheel));
       ['touchstart', 'touchmove', 'touchend'].forEach((n) => {
-        stage.removeEventListener(n, mouse.mousedown);
-        stage.removeEventListener(n, mouse.mousemove);
-        stage.removeEventListener(n, mouse.mouseup);
+        host.removeEventListener(n, mouse.mousedown);
+        host.removeEventListener(n, mouse.mousemove);
+        host.removeEventListener(n, mouse.mouseup);
       });
       mc = MouseConstraint.create(engine, { mouse, constraint: { stiffness: 0.18, damping: 0.1 } });
       Composite.add(engine.world, mc);
+      // Clicking a link should never pick up a chip behind it.
+      on('mousedown', (e) => { if (onLink(e)) mouse.button = -1; wake(); });
       let mx = 0, my = 0;
-      stage.addEventListener('mousemove', (e) => {
-        const r = stage.getBoundingClientRect();
+      on('mousemove', (e) => {
+        const r = pit.getBoundingClientRect();
         const nx = e.clientX - r.left, ny = e.clientY - r.top;
         const mv = { x: nx - mx, y: ny - my };
         mx = nx; my = ny;
@@ -157,11 +162,11 @@ function initFooterPit() {
         });
         wake();
       });
-      stage.addEventListener('mousedown', wake);
     } else {
       // Touch: a tap bounces the chip under the finger. No preventDefault, so scrolling still works.
-      stage.addEventListener('pointerdown', (e) => {
-        const r = stage.getBoundingClientRect();
+      on('pointerdown', (e) => {
+        if (onLink(e)) return;
+        const r = pit.getBoundingClientRect();
         Query.point(bodies(), { x: e.clientX - r.left, y: e.clientY - r.top }).forEach((b) => {
           Body.setVelocity(b, { x: (Math.random() - 0.5) * 8, y: -9 - Math.random() * 4 });
           Body.setAngularVelocity(b, (Math.random() - 0.5) * 0.2);
@@ -196,6 +201,8 @@ function initFooterPit() {
       wake,
       destroy() {
         timers.forEach(clearTimeout);
+        off.abort();
+        if (mouse) ['mousemove', 'mousedown', 'mouseup'].forEach((n) => host.removeEventListener(n, mouse[n]));
         cancelAnimationFrame(raf);
         raf = 0;
         Composite.clear(engine.world, false);
