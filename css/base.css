@@ -98,3 +98,14 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .is-reveal-pending { opacity: 1; transform: none; filter: none; }
 }
+
+/* Theme switch: the new theme grows out of the toggle (see js/components/theme.js).
+   The default cross-fade is turned off so only the circle moves, and colour
+   transitions pause for the switch so the new layer arrives already settled. */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+.is-theme-switching *,
+.is-theme-switching *::before,
+.is-theme-switching *::after { transition: none !important; }
