@@ -381,7 +381,7 @@ function renderCase(p) {
   const canonical = `https://builtbyutsav.com/${encodeURIComponent(p.slug)}`;
   const coverAbs = p.cover?.src
     ? (p.cover.src.startsWith('http') ? p.cover.src : `https://builtbyutsav.com/${p.cover.src.replace(/^\.\//, '')}`)
-    : 'https://builtbyutsav.com/images/brand/og-share.jpg';
+    : 'https://builtbyutsav.com/images/brand/og-share-2.jpg';
   $('meta[name="description"]')?.setAttribute('content', p.line);
   $('link[rel="canonical"]')?.setAttribute('href', canonical);
   $('meta[property="og:title"]')?.setAttribute('content', `${p.title} - Built by Utsav`);
